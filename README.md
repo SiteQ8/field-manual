@@ -1,262 +1,131 @@
-<div align="center">
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
+    <img src="about/logo.svg" height="84" alt="Field Manual">
+  </picture>
+</p>
+<!-- /logo -->
 
-```
-██████╗ ████████╗███████╗███╗   ███╗
-██╔══██╗╚══██╔══╝██╔════╝████╗ ████║
-██████╔╝   ██║   █████╗  ██╔████╔██║
-██╔══██╗   ██║   ██╔══╝  ██║╚██╔╝██║
-██║  ██║   ██║   ██║     ██║ ╚═╝ ██║
-╚═╝  ╚═╝   ╚═╝   ╚═╝     ╚═╝     ╚═╝
-```
+# Field Manual
 
-# Field Manual TUI
+A command reference for blue and red teams, in two forms: a page you open in the browser and a menu you run in the terminal. Both work without a connection, and neither runs a command for you.
 
-**Red & Blue Team Field Manual, Interactive Terminal Reference**
+[![The first view of the page: the blue team sections on the left, the red team sections on the right](about/shot-en.webp)](https://siteq8.github.io/field-manual/)
 
-[![CI](https://github.com/SiteQ8/field-manual/actions/workflows/ci.yml/badge.svg)](https://github.com/SiteQ8/field-manual/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Bash](https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS-lightgrey)](https://github.com/SiteQ8/field-manual)
-[![Stars](https://img.shields.io/github/stars/SiteQ8/field-manual?style=social)](https://github.com/SiteQ8/field-manual)
+## In the browser
 
-*A fully interactive bash TUI built from the **SiteQ8 Blue Team Tools** and **SiteQ8 Red Team Tools**, every command at your fingertips, offline, zero dependencies beyond bash + dialog.*
+Open [siteq8.github.io/field-manual](https://siteq8.github.io/field-manual/), or clone the repository and open `index.html`. The page holds 272 entries in 17 sections. Type the name of a tool, a port or an event number in the search box (Ctrl K takes you there), choose one team or both, and copy the command you need.
 
-</div>
+## In the terminal
 
----
-
-## Screenshots
-
-<div align="center">
-
-| Main Menu | SiteQ8 Blue Team |
-|:---------:|:----------------:|
-| ![Main Menu](screenshots/01_main_menu.png) | ![Blue Team Menu](screenshots/02_blue_menu.png) |
-
-| SiteQ8 Red Team | NMAP Reference |
-|:---------------:|:--------------:|
-| ![Red Team Menu](screenshots/03_red_menu.png) | ![NMAP Content](screenshots/04_nmap_content.png) |
-
-| Global Search | Reverse Shells |
-|:-------------:|:--------------:|
-| ![Search](screenshots/05_search.png) | ![Rev Shells](screenshots/06_revshells.png) |
-
-</div>
-
----
-
-## Quick Install
+It needs Bash 4 or later and `dialog`.
 
 ```bash
-git clone https://github.com/SiteQ8/field-manual.git
-cd field-manual
-chmod +x install.sh
-./install.sh
-field-manual
-```
-
-Or run directly without installing:
-```bash
+sudo apt install dialog
 git clone https://github.com/SiteQ8/field-manual.git
 cd field-manual
 bash field-manual.sh
 ```
 
----
-
-## Requirements
-
-| Dependency | Install |
-|-----------|---------|
-| `bash` ≥ 4.0 | Pre-installed on most systems |
-| `dialog` | `sudo apt install dialog` |
-
-**Optional** (clipboard copy support):
-
-| Tool | System |
-|------|--------|
-| `xclip` | Linux (X11) |
-| `xsel` | Linux (X11 alt) |
-| `pbcopy` | macOS |
-
----
-
-## What's Inside
-
-### SiteQ8 Blue Team Tools
-
-Based on SiteQ8 Blue Team Tools by **Alan White & Ben Clark**
-
-| Section | Coverage |
-|---------|----------|
-| **📋 Preparation** | Documentation checklist, NIST CSF, IR planning |
-| **🔎 Identify** | NMAP, Nessus, OpenVAS, Windows/Linux discovery, AD enum, hashing |
-| **🛡️ Protect** | IPTables, UFW, Windows Firewall, AppLocker, IPSEC, registry hardening, honeypots |
-| **👁️ Detect** | TCPDump, TShark, Snort, Windows/Linux log auditing, auditd, SSL checks |
-| **🚨 Respond** | IR triage (Windows/Linux), network isolation, evidence collection, malware analysis |
-| **🏥 Recover** | SFC, DISM, boot repair, Linux fsck, service restoration |
-| **🖥️ OS Cheats** | Windows cmd, PowerShell, Linux commands, networking, encoding |
-| **🧬 Forensics** | Volatility memory analysis, disk imaging, PCAP analysis, file carving |
-| **🔑 Event IDs** | 50+ key Windows Event IDs with descriptions and logon type codes |
-
-### SiteQ8 Red Team Tools
-
-Based on SiteQ8 Red Team Tools by **Ben Clark & Nick Downer**
-
-| Section | Coverage |
-|---------|----------|
-| **🌐 OSINT** | theHarvester, recon-ng, Maltego, Google dorks, subdomain enum, Shodan |
-| **🪟 Windows** | Situational awareness, AD enum, persistence, PowerShell/Batch scripting, remote exec |
-| **🐧 Linux** | System enum, persistence (cron/rc.local/service), privesc, SSH/IPTables/tools |
-| **🍎 MacOS** | System enum, plist enumeration, user management, network config |
-| **🌍 Ports** | Top 50 common ports, healthcare, SCADA/ICS, IPv4/IPv6, TTL fingerprinting |
-| **💣 Exploitation** | Metasploit, MSFVenom, SQLMap, web tools (gobuster/nikto/wpscan), brute force |
-| **🎯 Post-Exploit** | Looting (Windows/Linux), lateral movement, credential hunting |
-| **🔑 Credentials** | Mimikatz, LSASS dump, Pass-the-Hash, Kerberoasting, AS-REP roasting |
-| **🕳️ Tunneling** | SSH tunnels, ProxyChains, Chisel, Ligolo-ng, Socat, SSHuttle |
-| **📜 Scripting** | PowerShell, Batch, Python, Bash, Scapy one-liners |
-| **💡 Tips** | Reverse shells (10 languages), TTY upgrade, exfiltration, LOLBins |
-
-### Features
-
-- **Global Search**: search across all Blue + Red Team commands by keyword
-- **Clipboard Copy**: press `y` to copy any page to clipboard
-- **Quick Reference**: cheatsheet mode for fastest access
-- **Ports Database**: common, healthcare, SCADA, IPv4, IPv6, TTL
-- **Offline**: works completely offline, no internet required
-- **Fast**: pure bash + dialog, launches instantly
-- **Zero config**: works out of the box after install
-
----
-
-## Project Structure
-
-```
-field-manual/
-├── field-manual.sh          # Main entry point
-├── install.sh               # Installer script
-├── LICENSE                  # MIT License
-├── README.md
-├── .gitignore
-├── lib/
-│   ├── colors.sh            # ANSI color constants
-│   ├── ui.sh                # dialog wrappers, show_page()
-│   └── search.sh            # Global search engine
-├── modules/
-│   ├── blue/
-│   │   ├── menu.sh          # Blue Team main menu
-│   │   ├── preparation.sh
-│   │   ├── identify.sh      # NMAP, Nessus, OpenVAS, AD enum
-│   │   ├── protect.sh       # IPTables, UFW, Windows FW, AppLocker
-│   │   ├── detect.sh        # TCPDump, TShark, Snort, auditd
-│   │   ├── respond.sh       # IR triage, isolation, evidence
-│   │   ├── recover.sh       # SFC, DISM, fsck, restore
-│   │   ├── os_cheats.sh     # Windows + Linux commands
-│   │   ├── forensics.sh     # Volatility, disk, PCAP, carving
-│   │   ├── event_ids.sh     # Windows Event ID reference
-│   │   ├── quick_ref.sh     # Cheatsheet mode
-│   │   └── blue.dat         # Searchable command index
-│   └── red/
-│       ├── menu.sh          # Red Team main menu
-│       ├── osint.sh         # OSINT, Google dorks, subdomains
-│       ├── windows.sh       # Windows enum, persistence, remote exec
-│       ├── linux.sh         # Linux enum, persistence, privesc
-│       ├── macos.sh         # MacOS enum
-│       ├── ports.sh         # Ports reference, IPv4, IPv6, TTL
-│       ├── exploit.sh       # Metasploit, SQLMap, brute force
-│       ├── postex.sh        # Post-exploitation, lateral movement
-│       ├── creds.sh         # Mimikatz, LSASS, PTH, Kerberoast
-│       ├── tunneling.sh     # SSH, Chisel, Ligolo, Socat, SSHuttle
-│       ├── scripting.sh     # PowerShell, Batch, Python, Scapy
-│       ├── tips.sh          # Reverse shells, TTY upgrade, exfil
-│       └── red.dat         # Searchable command index
-├── screenshots/             # Terminal screenshots for README
-│   ├── 01_main_menu.png
-│   ├── 02_blue_menu.png
-│   ├── 03_red_menu.png
-│   ├── 04_nmap_content.png
-│   ├── 05_search.png
-│   └── 06_revshells.png
-└── .github/
-    └── workflows/
-        └── ci.yml           # ShellCheck + syntax + structure tests
-```
-
----
-
-## Navigation
-
-| Key | Action |
-|-----|--------|
-| `↑` / `↓` | Navigate menu |
-| `Enter` | Select item |
-| `ESC` | Go back |
-| `q` | Quit / close page |
-| `y` | Copy page to clipboard |
-| `Tab` | Switch between buttons |
-| `1-9` | Jump to item directly |
-
----
-
-## Search Usage
+To have it as a command of its own, install it for your user:
 
 ```bash
+./install.sh
 field-manual
-# → Select option 3 (Search)
-# → Type: mimikatz
-# → View results from both Blue and Red Team
-# → Press y to copy to clipboard
 ```
 
-Or use shell grep for quick lookup:
-```bash
-grep -ri 'sqlmap' ~/.local/share/field-manual/modules/
-```
+The installer copies the files to `~/.local/share/field-manual` and puts `field-manual` in `~/.local/bin`. If `dialog` is missing it installs it with the package manager of the system, which may ask for your password. `./install.sh uninstall` removes both.
 
----
+Move with the arrow keys or the number beside an item, open it with Enter and go back with Esc. When you close a page it offers to copy it, if `xclip`, `xsel` or `pbcopy` is installed. The search looks through 389 commands from both teams.
 
-## Uninstall
+You can also search the files directly:
 
 ```bash
-./install.sh uninstall
+grep -ri 'sqlmap' modules/
 ```
 
----
+## What it holds
 
-## Legal & Disclaimer
+| Blue team | In it |
+|---|---|
+| Preparation | Key documents, NIST Cybersecurity Framework functions, response phases, audit policy |
+| Identify | Nmap, OpenVAS, Windows and Linux discovery, Active Directory, file hashes |
+| Protect | iptables, UFW, Windows Firewall, registry hardening, a honey port |
+| Detect | tcpdump, TShark, Snort, certificate checks, Windows and Linux logs, auditd |
+| Respond | Triage on Windows and Linux, isolation, evidence, Volatility, first look at malware |
+| Recover | System files, boot repair, packages, file systems, accounts |
+| Forensics | Disk images, timelines, file carving, packet captures, logs |
+| Windows event IDs | Logons and logon types, accounts, processes, Kerberos, policy, PowerShell, shares |
 
-> **FOR EDUCATIONAL AND AUTHORIZED TESTING USE ONLY.**
->
-> This tool provides a reference interface for security professionals performing authorized penetration testing and defensive security operations. Users are responsible for ensuring they have proper authorization before using any techniques referenced herein.
->
-> The author assumes no liability for misuse of this software.
+| Red team | In it |
+|---|---|
+| OSINT and recon | WHOIS, DNS, certificate logs, subdomains, Google, Shodan |
+| Windows | Host and account information, passwords, persistence, remote execution |
+| Linux | Host information, sudo and SUID, persistence, port forwarding |
+| Ports and protocols | Common TCP ports, SCADA and ICS, subnets, IPv6, TTL |
+| Exploitation | Metasploit, msfvenom, sqlmap, web tools, Hydra, Hashcat |
+| Credentials | Mimikatz, LSASS, pass the hash, Kerberoasting, AS-REP roasting |
+| Tunneling and pivoting | SSH, ProxyChains, Chisel, Ligolo-ng, socat, sshuttle |
+| Reverse shells | Listeners, shells by language, TTY upgrade, file transfer |
+| Scripting | PowerShell, batch, Python, Bash, Scapy |
 
-Content sourced from:
+The terminal version adds pages the browser does not have: Nessus, AppLocker and IPsec, everyday Windows and Linux commands, macOS, healthcare ports, post exploitation, and a short sheet for quick reference.
 
----
+## Before you use it
 
-## Author
+Field Manual is for learning, and for systems you own or have written permission to test. Testing a system without permission is a crime in Kuwait and across the Gulf, whatever the intention.
 
-**Ali AlEnezi**
-- GitHub: [@SiteQ8](https://github.com/SiteQ8)
-- Email: [Site@hotmail.com](mailto:Site@hotmail.com)
+Names in angle brackets, such as `<IP>`, are for you to fill in. Options change between versions of a tool, so check a command against its own manual before you rely on it.
 
----
+## Sources
 
-## Contributing
+The commands come from two books, "Blue Team Field Manual (BTFM)" by Alan White and Ben Clark and "Red Team Field Manual v2 (RTFM)" by Ben Clark and Nick Downer. Their authors keep all rights in their works. See [NOTICE.md](NOTICE.md).
 
-Pull requests welcome! Please:
-1. Fork the repo
-2. Create a feature branch: `git checkout -b feature/new-module`
-3. Ensure ShellCheck passes: `shellcheck modules/**/*.sh`
-4. Submit a PR with a clear description
+<!-- about -->
+## The author and the book
 
----
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-<div align="center">
+Field Manual is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-By Ali AlEnezi | [@SiteQ8](https://github.com/SiteQ8)
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a command changes, as the Volatility commands did in version 3, it is corrected here first and the examples in the chapters are checked against it. It adds:
 
-*Stay safe. Stay legal. 🛡️*
+- Firewall and audit policy commands for Windows and Linux (chapter 8, Network and Cloud Security, Residency and Sovereignty)
+- The Windows event numbers that detection rules start from (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- Triage, isolation and evidence commands for the first hour of an incident (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- Both teams in one place, for exercises where defenders and testers work together (chapter 20, Offensive Security and Assurance)
+
+The [About page](https://siteq8.github.io/field-manual/about/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+Field Manual مرجع أوامر للفريقين الأزرق والأحمر، تبحث فيه باسم الأداة أو بجزء من الأمر وتنسخ ما تحتاج إليه، ويعمل من غير اتصال بالإنترنت.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+حين تتغير صيغة أمر، كما تغيرت أوامر Volatility في إصدارها الثالث، يصحح الأمر هنا أولا ثم تراجع عليه أمثلة الفصول.
+
+- أوامر جدار الحماية وسياسة التدقيق في ويندوز ولينكس (الفصل 8، أمن الأنظمة ونقاط النهاية)
+- أرقام أحداث ويندوز التي تبدأ منها قواعد الكشف (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+- أوامر الفحص الأولي والعزل وجمع الأدلة في الساعة الأولى من الحادثة (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+- أوامر الفريقين معا لمن يجهز تمرينا بين مهاجم ومدافع (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+
+في [صفحة عن الأداة](https://siteq8.github.io/field-manual/about/ar/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
 
 </div>
+<!-- /about -->
+
+## License
+
+MIT, see [LICENSE](LICENSE). The fonts of the page are Alexandria and IBM Plex Mono, both under the SIL Open Font License.
