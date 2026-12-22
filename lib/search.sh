@@ -5,8 +5,8 @@ global_search() {
     local query
     query=$(dialog \
         --backtitle "$(backtitle)" \
-        --title "  🔍 Search All Commands  " \
-        --inputbox "\n  Enter keyword (e.g. nmap, ssh, mimikatz, iptables):\n" \
+        --title " Search all the commands " \
+        --inputbox "\n  Type a word, such as nmap, ssh or iptables:\n" \
         9 55 \
         3>&1 1>&2 2>&3) || return 0
     [[ -z "$query" ]] && return 0
@@ -26,8 +26,8 @@ global_search() {
     done < <(find "$MOD_DIR" -name "*.dat" -exec cat {} \; 2>/dev/null)
 
     if [[ $count -eq 0 ]]; then
-        dialog --backtitle "$(backtitle)" --title " 🔍 No Results " \
-               --msgbox "\n  Nothing found for: \"$query\"\n\n  Try: nmap, ssh, tcpdump, mimikatz, iptables\n" 10 48
+        dialog --backtitle "$(backtitle)" --title " Nothing found " \
+               --msgbox "\n  No command holds \"$query\".\n\n  Try a shorter word, such as nmap, ssh or tcpdump.\n" 10 60
         rm -f "$results_tmp" "$menu_tmp"
         return 0
     fi
@@ -41,8 +41,8 @@ global_search() {
     local sel
     sel=$(dialog \
         --backtitle "$(backtitle)" \
-        --title "  🔍 \"$query\"  ($count results)  " \
-        --menu "\n  Select a result:\n" 22 70 14 \
+        --title " $query: $count found " \
+        --menu "\n  Choose one to open it:\n" 22 70 14 \
         "${menu_args[@]}" \
         3>&1 1>&2 2>&3) || { rm -f "$results_tmp" "$menu_tmp"; return 0; }
 

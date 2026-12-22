@@ -5,14 +5,14 @@ red_osint() {
     while true; do
         local c
         c=$(dialog --backtitle "$(backtitle)" \
-            --title "  🌐 RED — OSINT & Recon  " \
-            --menu "\n  Intelligence Gathering:\n" 18 65 6 \
-            "1" "  🌐  Network Recon — DNS, WHOIS" \
-            "2" "  🔧  Recon Tools — Frameworks" \
-            "3" "  🔍  Google Dorks — Search operators" \
-            "4" "  👤  People Search — OSINT sites" \
-            "5" "  🔬  Subdomain Enum" \
-            "6" "  📡  Passive Recon — Shodan etc." \
+            --title " Red team: OSINT and recon " \
+            --menu "\n  Choose one:\n" 18 65 6 \
+            "1" "Network recon: DNS, WHOIS" \
+            "2" "Recon tools: frameworks" \
+            "3" "Google dorks: search operators" \
+            "4" "People search: OSINT sites" \
+            "5" "Subdomains" \
+            "6" "Passive recon: Shodan and others" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1) _red_dns_recon ;;
@@ -25,10 +25,8 @@ red_osint() {
     done
 }
 
-_red_dns_recon() { show_page "Network Recon — DNS & WHOIS" \
-"═══════════════════════════════════════════════════════════════
-  Network Recon — DNS & WHOIS                          [RED]
-═══════════════════════════════════════════════════════════════
+_red_dns_recon() { show_page "Network recon: DNS and WHOIS" \
+"  Network recon: DNS and WHOIS
 
   WHOIS
     # whois <DOMAIN>
@@ -78,10 +76,8 @@ _red_dns_recon() { show_page "Network Recon — DNS & WHOIS" \
     mxtoolbox.com           MxToolBox
     iana.org/numbers        IANA lookups"; }
 
-_red_recon_tools() { show_page "Recon Tools & Frameworks" \
-"═══════════════════════════════════════════════════════════════
-  Recon Tools & Frameworks                             [RED]
-═══════════════════════════════════════════════════════════════
+_red_recon_tools() { show_page "Recon tools and frameworks" \
+"  Recon tools and frameworks
 
   THEHARVESTER
     # theHarvester -d <DOMAIN> -b all -l 500
@@ -99,13 +95,13 @@ _red_recon_tools() { show_page "Recon Tools & Frameworks" \
     [recon-ng] > show hosts
 
   MALTEGO
-    maltego.com — GUI link analysis tool
-    Use Transforms: domain → IPs, emails, people
+    maltego.com: GUI link analysis tool
+    Use Transforms: from a domain to its addresses, emails and people
 
   SPIDERFOOT (automated)
     # pip install spiderfoot
     # spiderfoot -l 127.0.0.1:5001
-    # Open http://127.0.0.1:5001 → New Scan
+    # Open http://127.0.0.1:5001 and choose New Scan
 
   AMASS (subdomain + ASN recon)
     # amass enum -d <DOMAIN>
@@ -120,10 +116,8 @@ _red_recon_tools() { show_page "Recon Tools & Frameworks" \
   CREEPY (geolocation OSINT)
     Geolocate from social media posts"; }
 
-_red_google_dorks() { show_page "Google Dorks — Search Operators" \
-"═══════════════════════════════════════════════════════════════
-  Google Dorks — Search Operators                      [RED]
-═══════════════════════════════════════════════════════════════
+_red_google_dorks() { show_page "Google dorks: search operators" \
+"  Google dorks: search operators
 
   BASIC OPERATORS
     site:<URL>                Search only within a domain
@@ -166,10 +160,8 @@ _red_google_dorks() { show_page "Google Dorks — Search Operators" \
   REFERENCE
     https://www.exploit-db.com/google-hacking-database"; }
 
-_red_people_search() { show_page "People Search & OSINT Sites" \
-"═══════════════════════════════════════════════════════════════
-  People Search & OSINT Sites                          [RED]
-═══════════════════════════════════════════════════════════════
+_red_people_search() { show_page "People search and OSINT sites" \
+"  People search and OSINT sites
 
   PEOPLE SEARCH ENGINES
     peekyou.com             PeekYou
@@ -213,10 +205,8 @@ _red_people_search() { show_page "People Search & OSINT Sites" \
     pentest-standard.org
     osintframework.com"; }
 
-_red_subdomains() { show_page "Subdomain Enumeration" \
-"═══════════════════════════════════════════════════════════════
-  Subdomain Enumeration                                [RED]
-═══════════════════════════════════════════════════════════════
+_red_subdomains() { show_page "Subdomains" \
+"  Subdomains
 
   AMASS (most comprehensive)
     # amass enum -d <DOMAIN>
@@ -257,10 +247,8 @@ _red_subdomains() { show_page "Subdomain Enumeration" \
     # cat subs.txt | massdns -r resolvers.txt -t A -o S | \\
       awk '{print \$1}' | sort -u"; }
 
-_red_passive() { show_page "Passive Recon — Shodan & Tools" \
-"═══════════════════════════════════════════════════════════════
-  Passive Recon — Shodan, Censys, Fofa                 [RED]
-═══════════════════════════════════════════════════════════════
+_red_passive() { show_page "Passive recon: Shodan, Censys, Fofa" \
+"  Passive recon: Shodan, Censys, Fofa
 
   SHODAN (shodan.io)
     org:\"<COMPANY_NAME>\"     Assets by org name

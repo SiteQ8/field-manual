@@ -2,7 +2,7 @@
 # lib/ui.sh: dialog wrappers & display helpers
 
 backtitle() {
-    echo "⚡ Field Manual v${VERSION}  |  Blue + Red Team  |  github.com/SiteQ8/field-manual  |  ESC = back"
+    echo "Field Manual ${VERSION}, github.com/SiteQ8/field-manual. Esc goes back."
 }
 
 # show_page TITLE CONTENT
@@ -16,7 +16,7 @@ show_page() {
     local action
     action=$(dialog \
         --backtitle "$(backtitle)" \
-        --title "  $title  " \
+        --title " $title " \
         --textbox "$tmp" 0 0 \
         3>&1 1>&2 2>&3) || true
 
@@ -26,12 +26,12 @@ show_page() {
     if [[ -n "${CLIP_CMD:-}" ]]; then
         if dialog \
             --backtitle "$(backtitle)" \
-            --title "  📋 Copy  " \
-            --yesno "\n  Copy commands to clipboard?" \
+            --title " Copy " \
+            --yesno "\n  Copy this page?" \
             7 40 >/dev/tty 2>&1; then
             printf '%s\n' "$content" | $CLIP_CMD
             dialog --backtitle "$(backtitle)" \
-                   --title " ✅ " --infobox "\n  Copied!\n" 5 22
+                   --infobox "\n  Copied\n" 5 22
             sleep 0.8
         fi
     fi
@@ -42,6 +42,6 @@ show_info() {
     local title="$1"; local content="$2"
     local tmp; tmp=$(mktemp /tmp/fm_XXXXXX.txt)
     printf '%s\n' "$content" > "$tmp"
-    dialog --backtitle "$(backtitle)" --title "  $title  " --textbox "$tmp" 0 0 || true
+    dialog --backtitle "$(backtitle)" --title " $title " --textbox "$tmp" 0 0 || true
     rm -f "$tmp"
 }

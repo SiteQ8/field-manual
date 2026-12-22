@@ -2,10 +2,8 @@
 # modules/blue/event_ids.sh
 
 blue_event_ids() {
-    show_page "🔑 Windows Event ID Reference" \
-"═══════════════════════════════════════════════════════════════
-  Windows Event ID Reference                           [BLUE]
-═══════════════════════════════════════════════════════════════
+    show_page "Windows event IDs" \
+"  Windows event IDs
 
   AUTHENTICATION EVENTS
   ─────────────────────

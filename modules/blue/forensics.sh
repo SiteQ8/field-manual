@@ -5,13 +5,13 @@ blue_forensics() {
     while true; do
         local c
         c=$(dialog --backtitle "$(backtitle)" \
-            --title "  🧬 BLUE — Forensics  " \
-            --menu "\n  Digital Forensics Techniques:\n" 18 65 5 \
-            "1" "  🧠  Memory — Volatility analysis" \
-            "2" "  💿  Disk — Imaging & analysis" \
-            "3" "  🌐  Network — PCAP analysis" \
-            "4" "  📋  Log Analysis — Parsing" \
-            "5" "  🔪  File Carving — Recovery" \
+            --title " Blue team: forensics " \
+            --menu "\n  Choose one:\n" 18 65 5 \
+            "1" "Memory: Volatility" \
+            "2" "Disk: imaging and analysis" \
+            "3" "Network: PCAP analysis" \
+            "4" "Log analysis: parsing" \
+            "5" "File carving: recovery" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1) _blue_volatility ;;
@@ -23,16 +23,14 @@ blue_forensics() {
     done
 }
 
-_blue_volatility() { show_page "Memory Forensics — Volatility" \
-"═══════════════════════════════════════════════════════════════
-  Memory Forensics — Volatility                        [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_volatility() { show_page "Memory forensics: Volatility" \
+"  Memory forensics: Volatility
 
-  STEP 1 — IDENTIFY PROFILE
+  STEP 1: IDENTIFY PROFILE
     # volatility -f memory.raw imageinfo
     # volatility -f memory.raw kdbgscan
 
-  STEP 2 — PROCESS ANALYSIS
+  STEP 2: PROCESS ANALYSIS
     # volatility -f memory.raw --profile=<PROFILE> pslist
     # volatility -f memory.raw --profile=<PROFILE> pstree
     # volatility -f memory.raw --profile=<PROFILE> psscan
@@ -41,15 +39,15 @@ _blue_volatility() { show_page "Memory Forensics — Volatility" \
     # volatility -f memory.raw --profile=<PROFILE> cmdscan
     # volatility -f memory.raw --profile=<PROFILE> consoles
 
-  STEP 3 — NETWORK ANALYSIS
+  STEP 3: NETWORK ANALYSIS
     # volatility -f memory.raw --profile=<PROFILE> netscan
     # volatility -f memory.raw --profile=<PROFILE> connscan
 
-  STEP 4 — DETECT INJECTED CODE
+  STEP 4: DETECT INJECTED CODE
     # volatility -f memory.raw --profile=<PROFILE> \\
       malfind -D ./dumps/
 
-  STEP 5 — DUMP PROCESSES / FILES
+  STEP 5: DUMP PROCESSES / FILES
     # volatility -f memory.raw --profile=<PROFILE> \\
       procdump -p <PID> -D ./dumps/
     # volatility -f memory.raw --profile=<PROFILE> \\
@@ -57,11 +55,11 @@ _blue_volatility() { show_page "Memory Forensics — Volatility" \
     # volatility -f memory.raw --profile=<PROFILE> \\
       dumpfiles -Q <OFFSET> -D ./dumps/
 
-  STEP 6 — CREDENTIALS
+  STEP 6: CREDENTIALS
     # volatility -f memory.raw --profile=<PROFILE> hashdump
     # volatility -f memory.raw --profile=<PROFILE> lsadump
 
-  VOLATILITY 3 — Equivalent commands
+  VOLATILITY 3: Equivalent commands
     # vol -f memory.raw windows.pslist
     # vol -f memory.raw windows.netscan
     # vol -f memory.raw windows.malfind
@@ -70,10 +68,8 @@ _blue_volatility() { show_page "Memory Forensics — Volatility" \
     # vol -f memory.raw windows.dumpfiles
     # vol -f memory.raw windows.hashdump"; }
 
-_blue_disk_forensics() { show_page "Disk Forensics" \
-"═══════════════════════════════════════════════════════════════
-  Disk Forensics                                       [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_disk_forensics() { show_page "Disk forensics" \
+"  Disk forensics
 
   CREATE DISK IMAGE
     # dd if=/dev/sda of=disk.dd bs=4M
@@ -119,10 +115,8 @@ _blue_disk_forensics() { show_page "Disk Forensics" \
     # ntfsinfo -m /dev/sda
     # ntfsls -l /dev/sda"; }
 
-_blue_net_forensics() { show_page "Network Forensics — PCAP Analysis" \
-"═══════════════════════════════════════════════════════════════
-  Network Forensics — PCAP Analysis                    [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_net_forensics() { show_page "Network forensics: PCAP analysis" \
+"  Network forensics: PCAP analysis
 
   OPEN PCAP IN WIRESHARK
     # wireshark capture.pcap
@@ -135,7 +129,7 @@ _blue_net_forensics() { show_page "Network Forensics — PCAP Analysis" \
       'host 10.0.0.1 and port 80'
 
   EXTRACT HTTP OBJECTS (Wireshark)
-    File → Export Objects → HTTP
+    File > Export Objects > HTTP
 
   EXTRACT CREDENTIALS
     # tshark -r capture.pcap \\
@@ -164,10 +158,8 @@ _blue_net_forensics() { show_page "Network Forensics — PCAP Analysis" \
       -Y 'dns.qry.name' -T fields -e dns.qry.name | \\
       awk 'length(\$0) > 50' | sort -u"; }
 
-_blue_log_analysis() { show_page "Log Analysis" \
-"═══════════════════════════════════════════════════════════════
-  Log Analysis                                         [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_log_analysis() { show_page "Log analysis" \
+"  Log analysis
 
   GREP BASICS
     # grep 'pattern' file.log
@@ -179,7 +171,7 @@ _blue_log_analysis() { show_page "Log Analysis" \
     # grep -c 'FAILED' auth.log
     # awk '{print \$1}' access.log | sort | uniq -c | sort -rn
 
-  AWK — Extract fields
+  AWK: Extract fields
     # awk '{print \$1, \$7}' access.log   (IP and request)
     # awk -F: '{print \$1}' /etc/passwd   (usernames)
 
@@ -207,10 +199,8 @@ _blue_log_analysis() { show_page "Log Analysis" \
             Select TimeCreated,Message | \\
             Export-Csv failed_logins.csv"; }
 
-_blue_file_carving() { show_page "File Carving — Recovery" \
-"═══════════════════════════════════════════════════════════════
-  File Carving — Recovery                              [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_file_carving() { show_page "File carving: recovery" \
+"  File carving: recovery
 
   FOREMOST
     # foremost -t all -i disk.dd -o ./carved/
@@ -227,12 +217,12 @@ _blue_file_carving() { show_page "File Carving — Recovery" \
   PHOTOREC (GUI recovery)
     # photorec disk.dd
 
-  STRINGS — Extract text artifacts
+  STRINGS: Extract text artifacts
     # strings -n 8 <FILE>
     # strings -el <FILE>              (Unicode)
     # strings <FILE> | grep -E 'http|ftp|@|password'
 
-  HEXEDIT — Manual inspection
+  HEXEDIT: Manual inspection
     # hexedit <FILE>
     # xxd <FILE> | less
     # xxd <FILE> | grep -A2 'FFD8FF'  (JPEG magic bytes)

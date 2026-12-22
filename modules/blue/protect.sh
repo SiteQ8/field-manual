@@ -5,16 +5,16 @@ blue_protect() {
     while true; do
         local c
         c=$(dialog --backtitle "$(backtitle)" \
-            --title "  🛡️  BLUE — Protect (Defend)  " \
-            --menu "\n  Hardening & Protection Controls:\n" 20 65 8 \
-            "1" "  🔥  IPTables — Linux firewall" \
-            "2" "  🔒  UFW — Uncomplicated firewall" \
-            "3" "  🪟  Windows Firewall — netsh" \
-            "4" "  🔑  Password Hardening" \
-            "5" "  📋  AppLocker — Application control" \
-            "6" "  🔐  IPSEC Configuration" \
-            "7" "  🗂️   Registry Hardening — Windows" \
-            "8" "  🍯  Honeypot Techniques" \
+            --title " Blue team: protect " \
+            --menu "\n  Choose one:\n" 20 65 8 \
+            "1" "iptables: Linux firewall" \
+            "2" "UFW: uncomplicated firewall" \
+            "3" "Windows Firewall: netsh" \
+            "4" "Password hardening" \
+            "5" "AppLocker: application control" \
+            "6" "IPsec configuration" \
+            "7" "Registry hardening: Windows" \
+            "8" "Honeypot techniques" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1) _blue_iptables ;;
@@ -29,10 +29,8 @@ blue_protect() {
     done
 }
 
-_blue_iptables() { show_page "IPTables — Linux Firewall" \
-"═══════════════════════════════════════════════════════════════
-  IPTables — Linux Firewall                            [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_iptables() { show_page "iptables: Linux firewall" \
+"  iptables: Linux firewall
 
   EXPORT / IMPORT RULES
     # iptables-save > firewall.out
@@ -81,10 +79,8 @@ _blue_iptables() { show_page "IPTables — Linux Firewall" \
         --dport 3389 -j DNAT --to 192.168.1.2:3389
     # iptables -t nat -A POSTROUTING -j MASQUERADE"; }
 
-_blue_ufw() { show_page "UFW — Uncomplicated Firewall" \
-"═══════════════════════════════════════════════════════════════
-  UFW — Uncomplicated Firewall                         [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_ufw() { show_page "UFW: uncomplicated firewall" \
+"  UFW: uncomplicated firewall
 
   ENABLE / DISABLE
     # ufw enable
@@ -112,10 +108,8 @@ _blue_ufw() { show_page "UFW — Uncomplicated Firewall" \
   RESET TO DEFAULTS
     # ufw reset"; }
 
-_blue_winfw() { show_page "Windows Firewall — netsh advfirewall" \
-"═══════════════════════════════════════════════════════════════
-  Windows Firewall — netsh advfirewall               [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_winfw() { show_page "Windows Firewall: netsh" \
+"  Windows Firewall: netsh
 
   SHOW ALL RULES
     C:\> netsh advfirewall firewall show rule name=all
@@ -154,24 +148,22 @@ _blue_winfw() { show_page "Windows Firewall — netsh advfirewall" \
   DISABLE (emergency/testing only)
     C:\> netsh advfirewall set allprofiles state off"; }
 
-_blue_passwd_harden() { show_page "Password Hardening" \
-"═══════════════════════════════════════════════════════════════
-  Password Hardening                                   [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_passwd_harden() { show_page "Password hardening" \
+"  Password hardening
 
-  WINDOWS — Change password
+  WINDOWS: Change password
     C:\> net user <USER> * /domain
     C:\> net user <USER> <NEW_PASSWORD>
 
-  WINDOWS — Change remotely (PsPasswd)
+  WINDOWS: Change remotely (PsPasswd)
     C:\> pspasswd.exe \\\\<IP> -u <USER> <NEWPASS>
 
-  LINUX — Change password
+  LINUX: Change password
     \$ passwd              (current user)
     \$ passwd bob          (specific user)
     \$ sudo passwd root    (root)
 
-  SEND NTLMv2 ONLY — refuse LM & NTLM (reg)
+  SEND NTLMv2 ONLY: refuse LM & NTLM (reg)
     C:\> reg add \\
     HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa \\
     /v lmcompatibilitylevel /t REG_DWORD /d 5 /f
@@ -196,10 +188,8 @@ _blue_passwd_harden() { show_page "Password Hardening" \
     HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System \\
     /v EnableLUA /t REG_DWORD /d 1 /f"; }
 
-_blue_applocker() { show_page "AppLocker — Application Control" \
-"═══════════════════════════════════════════════════════════════
-  AppLocker — Application Control                      [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_applocker() { show_page "AppLocker: application control" \
+"  AppLocker: application control
 
   ENABLE SERVICE
     C:\> REG add \\
@@ -232,18 +222,16 @@ _blue_applocker() { show_page "AppLocker — Application Control" \
             -EventType Audited -Statistics
 
   GUI STEPS:
-    1. Create GPO → Edit
-    2. Computer Config → Policies → Windows Settings →
-       Security Settings → Application Control → AppLocker
-    3. Configure Rule Enforcement → Executable Rules
-    4. Create New Rule → Publisher or Hash-based"; }
+    1. Create a GPO and edit it
+    2. Computer Config > Policies > Windows Settings >
+       Security Settings > Application Control > AppLocker
+    3. Configure Rule Enforcement > Executable Rules
+    4. Create New Rule, by publisher or by hash"; }
 
-_blue_ipsec() { show_page "IPSEC Configuration" \
-"═══════════════════════════════════════════════════════════════
-  IPSEC Configuration                                  [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_ipsec() { show_page "IPsec configuration" \
+"  IPsec configuration
 
-  WINDOWS — Create local IPSEC policy
+  WINDOWS: Create local IPSEC policy
     C:\> netsh ipsec static add filter \\
          filterlist=MyIPsecFilter srcaddr=Any \\
          dstaddr=Any protocol=ANY
@@ -263,12 +251,12 @@ _blue_ipsec() { show_page "IPSEC Configuration" \
     C:\> netsh ipsec static show policy name=MyIPsecPolicy
     C:\> netsh ipsec static set policy name=MyIPsecPolicy assign=no
 
-  WINDOWS — Advanced Firewall IPSEC
+  WINDOWS: Advanced Firewall IPSEC
     C:\> netsh advfirewall consec add rule name=\"IPSEC\" \\
          endpoint1=any endpoint2=any \\
          action=requireinrequireout qmsecmethods=default
 
-  LINUX — Allow IPSEC in iptables
+  LINUX: Allow IPSEC in iptables
     # iptables -A INPUT -p esp -j ACCEPT
     # iptables -A INPUT -p ah -j ACCEPT
     # iptables -A INPUT -p udp --dport 500 -j ACCEPT
@@ -278,10 +266,8 @@ _blue_ipsec() { show_page "IPSEC Configuration" \
     # setkey -D
     # setkey -DP"; }
 
-_blue_reg_harden() { show_page "Registry Hardening — Windows" \
-"═══════════════════════════════════════════════════════════════
-  Registry Hardening — Windows                         [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_reg_harden() { show_page "Registry hardening: Windows" \
+"  Registry hardening: Windows
 
   DISABLE ADMIN SHARES (Workstations)
     C:\> reg add \\
@@ -321,12 +307,10 @@ _blue_reg_harden() { show_page "Registry Hardening — Windows" \
     C:\> auditpol /set /category:* \\
          /success:enable /failure:enable"; }
 
-_blue_honeypot() { show_page "Honeypot Techniques" \
-"═══════════════════════════════════════════════════════════════
-  Honeypot Techniques                                  [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_honeypot() { show_page "Honeypot techniques" \
+"  Honeypot techniques
 
-  WINDOWS — Honey Ports (auto-block scanner IPs)
+  WINDOWS: Honey Ports (auto-block scanner IPs)
     C:\> for /L %%i in (1,1,1) do
          @for /f \"tokens=3\" %%j in
          ('netstat -nao ^| find \":3333\"') do
@@ -336,7 +320,7 @@ _blue_honeypot() { show_page "Honeypot Techniques" \
          > honeypot.bat
     C:\> honeypot.bat
 
-  WINDOWS — Honey Hash (detect Mimikatz)
+  WINDOWS: Honey Hash (detect Mimikatz)
     Step 1: Create fake credential in memory
     C:\> runas /user:domain\\fakeadmin /netonly cmd.exe
 
@@ -349,14 +333,14 @@ _blue_honeypot() { show_page "Honeypot Techniques" \
     C:\> wevtutil qe Security \\
          /q:\"*[System[(EventID=4624 or EventID=4625)]]\"
 
-  LINUX — Honey Port (auto-block with iptables)
+  LINUX: Honey Port (auto-block with iptables)
     # while [ 1 ]; do
         IP=\$(nc -v -l -p 2222 2>&1 | grep from | \\
              cut -d[ -f3 | cut -d] -f1)
         iptables -A INPUT -p tcp -s \${IP} -j DROP
       done
 
-  LINUX — Honey Ports Python Script
+  LINUX: Honey Ports Python Script
     # wget https://github.com/gchetrick/honeyports/...
     # python honeyports-0.5.py -p <PORT> -h <HOST_IP>
 

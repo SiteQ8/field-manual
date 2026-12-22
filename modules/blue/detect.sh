@@ -5,15 +5,15 @@ blue_detect() {
     while true; do
         local c
         c=$(dialog --backtitle "$(backtitle)" \
-            --title "  👁️  BLUE — Detect  " \
-            --menu "\n  Network & Log Monitoring:\n" 20 65 8 \
-            "1" "  📡  TCPDump — Packet capture" \
-            "2" "  🦈  TShark — CLI Wireshark" \
-            "3" "  🚨  Snort — IDS/IPS rules" \
-            "4" "  🪟  Windows — Log auditing" \
-            "5" "  🐧  Linux — Log auditing" \
-            "6" "  🔒  SSL / TLS checks" \
-            "7" "  📊  Auditd — Linux audit daemon" \
+            --title " Blue team: detect " \
+            --menu "\n  Choose one:\n" 20 65 8 \
+            "1" "tcpdump: packet capture" \
+            "2" "TShark: Wireshark in the terminal" \
+            "3" "Snort: intrusion detection rules" \
+            "4" "Windows: log auditing" \
+            "5" "Linux: log auditing" \
+            "6" "TLS: certificate checks" \
+            "7" "auditd: Linux audit daemon" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1) _blue_tcpdump ;;
@@ -27,10 +27,8 @@ blue_detect() {
     done
 }
 
-_blue_tcpdump() { show_page "TCPDump — Packet Capture" \
-"═══════════════════════════════════════════════════════════════
-  TCPDump — Packet Capture                             [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_tcpdump() { show_page "tcpdump: packet capture" \
+"  tcpdump: packet capture
 
   VIEW TRAFFIC ASCII
     # tcpdump -A
@@ -77,10 +75,8 @@ _blue_tcpdump() { show_page "TCPDump — Packet Capture" \
   DECODE PCAP TO ASCII
     # tcpdump -r capture.pcap -A -n"; }
 
-_blue_tshark() { show_page "TShark — CLI Wireshark" \
-"═══════════════════════════════════════════════════════════════
-  TShark — CLI Wireshark                               [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_tshark() { show_page "TShark: Wireshark in the terminal" \
+"  TShark: Wireshark in the terminal
 
   LIST INTERFACES
     # tshark -D
@@ -98,7 +94,7 @@ _blue_tshark() { show_page "TShark — CLI Wireshark" \
       port 53
 
   EXTRACT HTTP HOST + URI
-    # tshark -R http.request -T fields \\
+    # tshark -Y http.request -T fields \\
       -E separator=';' \\
       -e http.host -e http.request.uri
 
@@ -112,17 +108,15 @@ _blue_tshark() { show_page "TShark — CLI Wireshark" \
 
   SHOW SSL HANDSHAKE
     # tshark -r capture.pcap \\
-      -Y 'ssl.handshake.type == 1' \\
-      -T fields -e ip.src -e ssl.handshake.extensions_server_name
+      -Y 'tls.handshake.type == 1' \\
+      -T fields -e ip.src -e tls.handshake.extensions_server_name
 
   FOLLOW TCP STREAM
     # tshark -r capture.pcap \\
       -z follow,tcp,ascii,<STREAM_INDEX>"; }
 
-_blue_snort() { show_page "Snort — IDS / IPS" \
-"═══════════════════════════════════════════════════════════════
-  Snort — Intrusion Detection System                   [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_snort() { show_page "Snort: intrusion detection rules" \
+"  Snort: intrusion detection rules
 
   TEST CONFIGURATION
     # snort -T -c /etc/snort/snort.conf
@@ -140,9 +134,9 @@ _blue_snort() { show_page "Snort — IDS / IPS" \
       -l /var/log/snort
 
   SNORT RULE SYNTAX
-    ────────────────────────────────────────────────────
+    ─────────────────
     action proto src_ip src_port dir dst_ip dst_port (options)
-    ────────────────────────────────────────────────────
+    ──────────────────────────────────────────────────────────
 
   RULE EXAMPLES
     # alert TCP scan
@@ -161,31 +155,29 @@ _blue_snort() { show_page "Snort — IDS / IPS" \
       (msg:\"HTTP Traffic\"; sid:9001; rev:1;)
 
   RULE ACTIONS
-    alert  — generate alert + log
-    log    — log packet
-    pass   — ignore packet
-    drop   — block + log (IPS mode)
-    reject — block + send reset
-    sdrop  — block silently"; }
+    alert  raise an alert and log the packet
+    log    log the packet
+    pass   ignore the packet
+    drop   block and log (IPS mode)
+    reject block and send a reset
+    sdrop  block without a log entry"; }
 
-_blue_win_logs() { show_page "Windows — Log Auditing" \
-"═══════════════════════════════════════════════════════════════
-  Windows — Log Auditing                               [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_win_logs() { show_page "Windows: log auditing" \
+"  Windows: log auditing
 
-  AUDIT POLICY — Check current
+  AUDIT POLICY: Check current
     C:\> auditpol /get /category:*
 
-  AUDIT POLICY — Enable all events
+  AUDIT POLICY: Enable all events
     C:\> auditpol /set /category:* \\
          /success:enable /failure:enable
 
-  AUDIT POLICY — Logon events only
+  AUDIT POLICY: Logon events only
     C:\> auditpol /set \\
          /subcategory:\"Logon\" \\
          /success:enable /failure:enable
 
-  AUDIT POLICY — Process creation
+  AUDIT POLICY: Process creation
     C:\> auditpol /set \\
          /subcategory:\"Process Creation\" \\
          /success:enable /failure:enable
@@ -211,38 +203,36 @@ _blue_win_logs() { show_page "Windows — Log Auditing" \
   EXPORT LOG FILE
     C:\> wevtutil epl Security security.evtx
 
-  POWERSHELL — Get logon events
+  POWERSHELL: Get logon events
     PS C:\> Get-Eventlog Security | \\
             ? { \$_.Eventid -eq 4624 }
 
-  POWERSHELL — Last 14 days auth events
+  POWERSHELL: Last 14 days auth events
     PS C:\> Get-Eventlog Security \\
             4768,4771,4772,4769,4770,4778,4779,4800,4801 \\
             -after ((get-date).addDays(-14))
 
-  POWERSHELL — Remote event log
+  POWERSHELL: Remote event log
     PS C:\> Get-EventLog -ComputerName <HOST> -LogName Security
 
   REMOTE LOGS
     C:\> Show-Eventlog -computername <SERVER>"; }
 
-_blue_linux_logs() { show_page "Linux — Log Auditing" \
-"═══════════════════════════════════════════════════════════════
-  Linux — Log Auditing                                 [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_linux_logs() { show_page "Linux: log auditing" \
+"  Linux: log auditing
 
   KEY LOG FILES
-    /var/log/syslog         — System messages
-    /var/log/auth.log       — Authentication attempts
-    /var/log/kern.log       — Kernel messages
-    /var/log/messages       — General messages
-    /var/log/secure         — RedHat auth log
-    /var/log/btmp           — Failed logins (use lastb)
-    /var/log/wtmp           — Login history (use last)
-    /var/log/lastlog        — Last login per user
-    ~/.bash_history         — Command history
-    /var/log/apache2/       — Web server logs
-    /var/log/nginx/         — Nginx logs
+    /var/log/syslog         System messages
+    /var/log/auth.log       Authentication attempts
+    /var/log/kern.log       Kernel messages
+    /var/log/messages       General messages
+    /var/log/secure         RedHat auth log
+    /var/log/btmp           Failed logins (use lastb)
+    /var/log/wtmp           Login history (use last)
+    /var/log/lastlog        Last login per user
+    ~/.bash_history         Command history
+    /var/log/apache2/       Web server logs
+    /var/log/nginx/         Nginx logs
 
   VIEW FAILED SSH LOGINS
     # grep \"Failed password\" /var/log/auth.log | tail -20
@@ -275,10 +265,8 @@ _blue_linux_logs() { show_page "Linux — Log Auditing" \
   LARGE FILES (possible exfil staging)
     # find / -size +500M -type f 2>/dev/null"; }
 
-_blue_ssl() { show_page "SSL / TLS Certificate Checks" \
-"═══════════════════════════════════════════════════════════════
-  SSL / TLS Certificate Checks                         [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_ssl() { show_page "TLS: certificate checks" \
+"  TLS: certificate checks
 
   RETRIEVE SERVER CERTIFICATE
     # openssl s_client -connect <HOST>:443 </dev/null \\
@@ -316,10 +304,8 @@ _blue_ssl() { show_page "SSL / TLS Certificate Checks" \
   SSLSCAN
     # sslscan --show-certificate <HOST>:443"; }
 
-_blue_auditd() { show_page "Auditd — Linux Audit Daemon" \
-"═══════════════════════════════════════════════════════════════
-  Auditd — Linux Audit Daemon                          [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_auditd() { show_page "auditd: Linux audit daemon" \
+"  auditd: Linux audit daemon
 
   START / STATUS
     # service auditd start

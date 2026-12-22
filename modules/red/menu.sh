@@ -5,19 +5,19 @@ red_menu() {
     while true; do
         local c
         c=$(dialog --clear --backtitle "$(backtitle)" \
-            --title "  🔴 SiteQ8 Red Team Tools  " \
-            --menu "\n  Select a category:\n" 24 65 11 \
-            "1"  "  🌐  OSINT       — Recon & intelligence" \
-            "2"  "  🪟  Windows     — Enumeration & exploitation" \
-            "3"  "  🐧  Linux       — Enumeration & exploitation" \
-            "4"  "  🍎  MacOS       — Enumeration" \
-            "5"  "  🌍  Ports       — Common ports & protocols" \
-            "6"  "  💣  Exploitation — Web, Metasploit, payloads" \
-            "7"  "  🎯  Post-Exploit — Lateral movement & loot" \
-            "8"  "  🔑  Credentials — Mimikatz, hashes, Kerberos" \
-            "9"  "  🕳️   Tunneling   — Pivoting & proxies" \
-            "10" "  📜  Scripting   — PowerShell, Bash, Python" \
-            "11" "  💡  Tips        — Tricks & reverse shells" \
+            --title " Red team " \
+            --menu "\n  Choose one:\n" 24 65 11 \
+            "1"  "OSINT: recon and intelligence" \
+            "2"  "Windows: enumeration and exploitation" \
+            "3"  "Linux: enumeration and exploitation" \
+            "4"  "macOS" \
+            "5"  "Ports: common ports and protocols" \
+            "6"  "Exploitation: web, Metasploit, payloads" \
+            "7"  "Post exploitation: lateral movement and loot" \
+            "8"  "Credentials: Mimikatz, hashes, Kerberos" \
+            "9"  "Tunneling: pivoting and proxies" \
+            "10" "Scripting: PowerShell, Bash, Python" \
+            "11" "Tips: tricks and reverse shells" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1)  source "$MOD_DIR/red/osint.sh";    red_osint     ;;

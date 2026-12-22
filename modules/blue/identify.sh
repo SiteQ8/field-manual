@@ -5,16 +5,16 @@ blue_identify() {
     while true; do
         local c
         c=$(dialog --backtitle "$(backtitle)" \
-            --title "  🔎 BLUE — Identify (Scope)  " \
-            --menu "\n  Scanning & Vulnerability Assessment:\n" 20 65 8 \
-            "1" "  🗺️   NMAP — Network scanning" \
-            "2" "  🔓  Nessus — Vulnerability scanning" \
-            "3" "  🟢  OpenVAS — Open source vuln scan" \
-            "4" "  🪟  Windows — Network discovery" \
-            "5" "  🐧  Linux — Network discovery" \
-            "6" "  🔑  Passwords — Brute force & checks" \
-            "7" "  🏛️   Active Directory — Enumeration" \
-            "8" "  🔢  Hashing — File integrity" \
+            --title " Blue team: identify " \
+            --menu "\n  Choose one:\n" 20 65 8 \
+            "1" "Nmap: network scanning" \
+            "2" "Nessus: vulnerability scanning" \
+            "3" "OpenVAS: vulnerability scanning" \
+            "4" "Windows: network discovery" \
+            "5" "Linux: network discovery" \
+            "6" "Passwords: brute force and checks" \
+            "7" "Active Directory: enumeration" \
+            "8" "Hashing: file integrity" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1) _blue_nmap ;;
@@ -29,10 +29,8 @@ blue_identify() {
     done
 }
 
-_blue_nmap() { show_page "NMAP — Network Scanning" \
-"═══════════════════════════════════════════════════════════════
-  NMAP — Network Scanning                              [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_nmap() { show_page "Nmap: network scanning" \
+"  Nmap: network scanning
 
   PING SWEEP
     # nmap -sn -PE <IP_RANGE>
@@ -76,10 +74,8 @@ _blue_nmap() { show_page "NMAP — Network Scanning" \
     # nmap --source-port 53 <IP>
     # nmap --data-length 25 <IP>"; }
 
-_blue_nessus() { show_page "Nessus — Vulnerability Scanning" \
-"═══════════════════════════════════════════════════════════════
-  Nessus — Vulnerability Scanning                      [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_nessus() { show_page "Nessus: vulnerability scanning" \
+"  Nessus: vulnerability scanning
 
   BASIC BATCH SCAN
     # nessus -q -x -T html \\
@@ -102,19 +98,17 @@ _blue_nessus() { show_page "Nessus — Vulnerability Scanning" \
              \"settings\":{\"name\":\"MyScan\",
              \"text_targets\":\"<IP>\"}}'"; }
 
-_blue_openvas() { show_page "OpenVAS — Open Source Vulnerability Scanner" \
-"═══════════════════════════════════════════════════════════════
-  OpenVAS — Open Source Vulnerability Scanner          [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_openvas() { show_page "OpenVAS: vulnerability scanning" \
+"  OpenVAS: vulnerability scanning
 
-  STEP 1 — Install packages
+  STEP 1: Install packages
     # apt-get install openvas-server openvas-client \\
         openvas-plugins-base openvas-plugins-dfsg
 
-  STEP 2 — Update vulnerability database
+  STEP 2: Update vulnerability database
     # openvas-nvt-sync
 
-  STEP 3 — Add scan user
+  STEP 3: Add scan user
     # openvas-adduser
     Login:    sysadm
     Auth:     pass
@@ -122,41 +116,39 @@ _blue_openvas() { show_page "OpenVAS — Open Source Vulnerability Scanner" \
     Rule:     accept <YOUR_IP_RANGE>
               default deny
 
-  STEP 4 — Start the server
+  STEP 4: Start the server
     # service openvas-server start
 
-  STEP 5 — Create target list (one host/net per line)
+  STEP 5: Create target list (one host/net per line)
     # vi scanme.txt
     192.168.1.0/24
     10.0.0.1
 
-  STEP 6 — Run scan (text output)
+  STEP 6: Run scan (text output)
     # openvas-client -q 127.0.0.1 9390 sysadm \\
         nsrc+ws scanme.txt output.txt -T txt -V -x
 
-  STEP 7 — Run scan (HTML output)
+  STEP 7: Run scan (HTML output)
     # openvas-client -q 127.0.0.1 9390 sysadm \\
         nsrc+ws scanme.txt output.html -T html -V -x"; }
 
-_blue_win_discovery() { show_page "Windows — Network Discovery" \
-"═══════════════════════════════════════════════════════════════
-  Windows — Network Discovery                          [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_win_discovery() { show_page "Windows: network discovery" \
+"  Windows: network discovery
 
   BASIC NETWORK DISCOVERY
     C:\> net view /all
     C:\> net view \\<HOST_NAME>
 
-  PING SWEEP — Write output to file
+  PING SWEEP: Write output to file
     C:\> for /L %I in (1,1,254) do ping -w 30 -n 1 \\
          192.168.1.%I | find \"Reply\" >> output.txt
 
-  DHCP — Enable server logging
+  DHCP: Enable server logging
     C:\> reg add \\
     HKLM\System\CurrentControlSet\Services\DhcpServer\Parameters \\
     /v ActivityLogFlag /t REG_DWORD /d 1
 
-  DNS — Enable logging
+  DNS: Enable logging
     C:\> DNSCmd <SERVER> /config /logLevel 0x8100F331
     C:\> DNSCmd <SERVER> /config /LogFilePath <PATH>
     C:\> DNSCmd <SERVER> /config /logfilemaxsize 0xffffffff
@@ -165,7 +157,7 @@ _blue_win_discovery() { show_page "Windows — Network Discovery" \
     C:\> nbtstat -A <IP>
     C:\> for /L %I in (1,1,254) do nbtstat -An 192.168.1.%I
 
-  NETDOM — Domain enumeration
+  NETDOM: Domain enumeration
     C:\> netdom query WORKSTATION
     C:\> netdom query SERVER
     C:\> netdom query DC
@@ -182,10 +174,8 @@ _blue_win_discovery() { show_page "Windows — Network Discovery" \
     C:\> for /L %i in (1,1,254) do \\
          psloggedon \\\\192.168.1.%i >> users.txt"; }
 
-_blue_linux_discovery() { show_page "Linux — Network Discovery" \
-"═══════════════════════════════════════════════════════════════
-  Linux — Network Discovery                            [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_linux_discovery() { show_page "Linux: network discovery" \
+"  Linux: network discovery
 
   SMB SCANNING
     # smbtree -b                   (broadcast)
@@ -223,23 +213,21 @@ _blue_linux_discovery() { show_page "Linux — Network Discovery" \
         done < passwords.txt
       done < usernames.txt"; }
 
-_blue_passwords() { show_page "Passwords — Brute Force & Checks" \
-"═══════════════════════════════════════════════════════════════
-  Passwords — Brute Force & Checks                     [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_passwords() { show_page "Passwords: brute force and checks" \
+"  Passwords: brute force and checks
 
-  WINDOWS — Single user password loop
+  WINDOWS: Single user password loop
     C:\> for /f %i in (passwords.txt) do \\
          @echo %i & net use \\\\<TARGET> %i \\
          /u:<USER> 2>nul && pause
 
-  WINDOWS — User + password combo
+  WINDOWS: User + password combo
     C:\> for /f %i in (users.txt) do \\
          @(for /f %j in (passwords.txt) do \\
          @echo %i:%j & @net use \\\\<TARGET> %j \\
          /u:%i 2>nul && echo %i:%j >> success.txt)
 
-  LINUX — SMB brute force loop
+  LINUX: SMB brute force loop
     # while read u; do
         while read p; do
           smbclient -L <TARGET> -U \$u%\$p -g -d 0
@@ -247,26 +235,24 @@ _blue_passwords() { show_page "Passwords — Brute Force & Checks" \
         done < passwords.txt
       done < users.txt
 
-  HYDRA — SSH
+  HYDRA: SSH
     # hydra -L users.txt -P pass.txt ssh://<IP>
 
-  HYDRA — HTTP POST Form
+  HYDRA: HTTP POST Form
     # hydra -L users.txt -P pass.txt \\
         http-post-form \"/login:u=^USER^&p=^PASS^:F=error\"
 
-  HYDRA — RDP
+  HYDRA: RDP
     # hydra -L users.txt -P pass.txt rdp://<IP>
 
-  CRACKMAPEXEC — SMB
+  CRACKMAPEXEC: SMB
     # crackmapexec smb <IP> -u users.txt -p pass.txt
 
-  MSBA SCAN
+  MBSA SCAN
     C:\> mbsacli.exe /target <IP> /n os+iis+sql+password"; }
 
-_blue_active_directory() { show_page "Active Directory — Enumeration" \
-"═══════════════════════════════════════════════════════════════
-  Active Directory — Enumeration                       [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_active_directory() { show_page "Active Directory: enumeration" \
+"  Active Directory: enumeration
 
   DOMAIN ENUMERATION (net.exe)
     C:\> net localgroup administrators
@@ -283,36 +269,34 @@ _blue_active_directory() { show_page "Active Directory — Enumeration" \
     C:\> netdom query FSMO
     C:\> netdom query WORKSTATION
 
-  DSQUERY — Admin users
+  DSQUERY: Admin users
     C:\> dsquery * -filter \\
          \"(&(objectclass=user)(admincount=1))\" \\
          -attr samaccountname name
 
-  DSQUERY — Output to file
+  DSQUERY: Output to file
     C:\> dsquery * -filter \"((objectclass=user))\" \\
          -attr name samaccountname > users.txt
 
-  DSQUERY — Domain trusts
+  DSQUERY: Domain trusts
     C:\> dsquery * -filter \\
          \"(objectclass=trusteddomain)\" \\
          -attr flatname trustdirection
 
-  POWERSHELL — AD Users
+  POWERSHELL: AD Users
     PS C:\> Get-ADUser -Filter * | Select Name,Enabled
     PS C:\> Get-ADGroupMember \"Domain Admins\"
     PS C:\> Get-ADDefaultDomainPasswordPolicy
 
-  ADFIND — Users by date
+  ADFIND: Users by date
     C:\> adfind -csv -b dc=<DOMAIN>,dc=<EXT> \\
          -f \"(&(objectCategory=Person)
          (whenCreated>=20240101000000.0Z))\""; }
 
-_blue_hashing() { show_page "Hashing — File Integrity Verification" \
-"═══════════════════════════════════════════════════════════════
-  Hashing — File Integrity Verification                [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_hashing() { show_page "Hashing: file integrity" \
+"  Hashing: file integrity
 
-  WINDOWS — FCIV (File Checksum Integrity Verifier)
+  WINDOWS: FCIV (File Checksum Integrity Verifier)
     Hash a file:
     C:\> fciv.exe <FILE>
 
@@ -325,26 +309,26 @@ _blue_hashing() { show_page "Hashing — File Integrity Verification" \
     Verify hashes against file system:
     C:\> fciv.exe -v -sha1 -xml hashes.xml
 
-  WINDOWS — PowerShell
+  WINDOWS: PowerShell
     PS C:\> Get-FileHash -Algorithm MD5 <FILE>
     PS C:\> Get-FileHash -Algorithm SHA256 <FILE>
     PS C:\> Get-FileHash -Algorithm SHA512 <FILE>
 
-  WINDOWS — Certutil
+  WINDOWS: Certutil
     C:\> certutil -hashfile <FILE> SHA1
     C:\> certutil -hashfile <FILE> MD5
     C:\> certutil -hashfile <FILE> SHA256
 
-  LINUX — Hash individual file
+  LINUX: Hash individual file
     # md5sum <FILE>
     # sha1sum <FILE>
     # sha256sum <FILE>
     # sha512sum <FILE>
 
-  LINUX — Hash all files recursively
+  LINUX: Hash all files recursively
     # find /path -type f -exec md5sum {} \\; >> hashes.txt
     # md5deep -rs /path > hashes.txt
 
-  LINUX — Verify against known hashes
+  LINUX: Verify against known hashes
     # md5sum -c hashes.txt
     # sha256sum -c hashes.txt"; }

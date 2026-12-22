@@ -5,13 +5,13 @@ blue_os_cheats() {
     while true; do
         local c
         c=$(dialog --backtitle "$(backtitle)" \
-            --title "  🖥️  BLUE — OS Cheat Sheets  " \
-            --menu "\n  Windows & Linux Quick Commands:\n" 18 65 6 \
-            "1" "  🪟  Windows — System commands" \
-            "2" "  🪟  Windows — PowerShell" \
-            "3" "  🐧  Linux — System commands" \
-            "4" "  🌐  Networking — Both platforms" \
-            "5" "  🔐  Encoding / Decoding" \
+            --title " Everyday commands " \
+            --menu "\n  Choose one:\n" 18 65 6 \
+            "1" "Windows: system commands" \
+            "2" "Windows: PowerShell" \
+            "3" "Linux: system commands" \
+            "4" "Networking: both platforms" \
+            "5" "Encoding and decoding" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1) _blue_win_cmds ;;
@@ -23,10 +23,8 @@ blue_os_cheats() {
     done
 }
 
-_blue_win_cmds() { show_page "Windows — System Commands" \
-"═══════════════════════════════════════════════════════════════
-  Windows — System Commands                            [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_win_cmds() { show_page "Windows: system commands" \
+"  Windows: system commands
 
   SYSTEM INFO
     C:\> ver                          OS version
@@ -71,10 +69,8 @@ _blue_win_cmds() { show_page "Windows — System Commands" \
     C:\> chkdsk C: /F /R
     C:\> cleanmgr                     Disk cleanup"; }
 
-_blue_powershell() { show_page "Windows — PowerShell" \
-"═══════════════════════════════════════════════════════════════
-  Windows — PowerShell                                 [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_powershell() { show_page "Windows: PowerShell" \
+"  Windows: PowerShell
 
   BASICS
     PS C:\> Get-Help <CMDLET> -Examples
@@ -115,10 +111,8 @@ _blue_powershell() { show_page "Windows — PowerShell" \
     PS C:\> Get-WmiObject Win32_Product  Installed apps
     PS C:\> Get-ChildItem -Recurse -Force <PATH>"; }
 
-_blue_linux_cmds() { show_page "Linux — System Commands" \
-"═══════════════════════════════════════════════════════════════
-  Linux — System Commands                              [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_linux_cmds() { show_page "Linux: system commands" \
+"  Linux: system commands
 
   SYSTEM INFO
     # uname -a          Kernel + arch
@@ -168,10 +162,8 @@ _blue_linux_cmds() { show_page "Linux — System Commands" \
     # zip -r out.zip <DIR>
     # unzip file.zip"; }
 
-_blue_net_cmds() { show_page "Networking — Both Platforms" \
-"═══════════════════════════════════════════════════════════════
-  Networking — Both Platforms                          [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_net_cmds() { show_page "Networking: both platforms" \
+"  Networking: both platforms
 
   INTERFACE INFO
     Linux:   ip a / ifconfig
@@ -217,10 +209,8 @@ _blue_net_cmds() { show_page "Networking — Both Platforms" \
     Windows: Test-NetConnection <HOST> -Port <PORT>
              portqry.exe -n <HOST> -e <PORT>"; }
 
-_blue_encoding() { show_page "Encoding & Decoding Reference" \
-"═══════════════════════════════════════════════════════════════
-  Encoding & Decoding Reference                        [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_encoding() { show_page "Encoding and decoding" \
+"  Encoding and decoding
 
   HEX ENCODING (Linux)
     # echo -n 'text' | xxd -p

@@ -5,14 +5,14 @@ blue_respond() {
     while true; do
         local c
         c=$(dialog --backtitle "$(backtitle)" \
-            --title "  🚨 BLUE — Respond  " \
-            --menu "\n  Incident Response Procedures:\n" 18 65 6 \
-            "1" "  🪟  IR Triage — Windows" \
-            "2" "  🐧  IR Triage — Linux" \
-            "3" "  🌐  Network Isolation" \
-            "4" "  💾  Evidence Collection" \
-            "5" "  🦠  Malware Analysis" \
-            "6" "  🔍  Memory Forensics (quick)" \
+            --title " Blue team: respond " \
+            --menu "\n  Choose one:\n" 18 65 6 \
+            "1" "First look at an incident: Windows" \
+            "2" "First look at an incident: Linux" \
+            "3" "Network isolation" \
+            "4" "Evidence collection" \
+            "5" "Malware analysis" \
+            "6" "Memory forensics, in short" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1) _blue_ir_windows ;;
@@ -25,10 +25,8 @@ blue_respond() {
     done
 }
 
-_blue_ir_windows() { show_page "IR Triage — Windows" \
-"═══════════════════════════════════════════════════════════════
-  IR Triage — Windows                                  [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_ir_windows() { show_page "First look at an incident: Windows" \
+"  First look at an incident: Windows
 
   RUNNING PROCESSES
     C:\> tasklist /v
@@ -72,10 +70,8 @@ _blue_ir_windows() { show_page "IR Triage — Windows" \
             @{LogName='Security'; Id=4624,4625,4688} | \\
             Select -First 100"; }
 
-_blue_ir_linux() { show_page "IR Triage — Linux" \
-"═══════════════════════════════════════════════════════════════
-  IR Triage — Linux                                    [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_ir_linux() { show_page "First look at an incident: Linux" \
+"  First look at an incident: Linux
 
   RUNNING PROCESSES
     # ps auxf
@@ -127,50 +123,46 @@ _blue_ir_linux() { show_page "IR Triage — Linux" \
     # lsof -p <PID>
     # lsof +D /tmp"; }
 
-_blue_isolation() { show_page "Network Isolation" \
-"═══════════════════════════════════════════════════════════════
-  Network Isolation                                    [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_isolation() { show_page "Network isolation" \
+"  Network isolation
 
-  WINDOWS — Isolate host (block all inbound/outbound)
+  WINDOWS: Isolate host (block all inbound/outbound)
     C:\> netsh advfirewall set allprofiles \\
          firewallpolicy blockinboundalways,blockoutbound
 
-  WINDOWS — Re-enable after investigation
+  WINDOWS: Re-enable after investigation
     C:\> netsh advfirewall set allprofiles \\
          firewallpolicy blockinboundalways,allowoutbound
 
-  WINDOWS — Disconnect network adapter
+  WINDOWS: Disconnect network adapter
     C:\> netsh interface set interface \\
          name=\"<ADAPTER_NAME>\" admin=disabled
 
-  LINUX — Drop all traffic immediately
+  LINUX: Drop all traffic immediately
     # iptables -P INPUT DROP
     # iptables -P OUTPUT DROP
     # iptables -P FORWARD DROP
     # iptables -F
 
-  LINUX — Allow only SSH from IR workstation
+  LINUX: Allow only SSH from IR workstation
     # iptables -A INPUT -s <IR_WORKSTATION_IP> \\
       -p tcp --dport 22 -j ACCEPT
     # iptables -A OUTPUT -d <IR_WORKSTATION_IP> \\
       -p tcp --sport 22 -j ACCEPT
 
-  LINUX — Take down interface
+  LINUX: Take down interface
     # ip link set eth0 down
     # ifconfig eth0 down
 
-  ACTIVE DIRECTORY — Disable computer account
+  ACTIVE DIRECTORY: Disable computer account
     PS C:\> Disable-ADAccount -Identity <COMPUTER>\\$
 
   VLAN ISOLATION (on switch)
     # (Switch CLI) interface <PORT>
     # switchport access vlan <QUARANTINE_VLAN>"; }
 
-_blue_evidence() { show_page "Evidence Collection" \
-"═══════════════════════════════════════════════════════════════
-  Evidence Collection                                  [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_evidence() { show_page "Evidence collection" \
+"  Evidence collection
 
   DISK IMAGE (bit-for-bit)
     # dd if=/dev/sda of=/mnt/usb/disk.dd bs=4M
@@ -181,13 +173,13 @@ _blue_evidence() { show_page "Evidence Collection" \
     # sha256sum disk.dd.gz > disk.dd.gz.sha256
     # md5sum disk.dd >> disk.dd.sha256
 
-  MEMORY DUMP — LINUX (LiME)
+  MEMORY DUMP: LINUX (LiME)
     # insmod lime.ko \"path=/mnt/usb/mem.lime format=lime\"
 
-  MEMORY DUMP — Windows (WinPMem)
+  MEMORY DUMP: Windows (WinPMem)
     C:\> winpmem_mini.exe memory.raw
 
-  MEMORY DUMP — DumpIt
+  MEMORY DUMP: DumpIt
     C:\> DumpIt.exe /O memory.dmp
 
   EXPORT WINDOWS LOGS
@@ -214,12 +206,10 @@ _blue_evidence() { show_page "Evidence Collection" \
       /var/log /tmp \\
       /etc/crontab /etc/passwd /etc/shadow"; }
 
-_blue_malware() { show_page "Malware Analysis Basics" \
-"═══════════════════════════════════════════════════════════════
-  Malware Analysis Basics                              [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_malware() { show_page "Malware analysis" \
+"  Malware analysis
 
-  STATIC ANALYSIS — File info
+  STATIC ANALYSIS: File info
     # file <MALWARE>
     # strings -n 8 <MALWARE>
     # objdump -d <MALWARE>
@@ -236,42 +226,40 @@ _blue_malware() { show_page "Malware Analysis Basics" \
     # PEiD <MALWARE>
     # Detect-It-Easy (DIE): die <MALWARE>
 
-  WINDOWS — PE analysis
+  WINDOWS: PE analysis
     C:\> sigcheck.exe -e -u -vt -s <DIR>
     C:\> strings.exe -accepteula <MALWARE>
 
   ONLINE SANDBOXES
-    https://any.run        — Interactive sandbox
-    https://app.any.run    — Threat intelligence
+    https://any.run        Interactive sandbox
+    https://app.any.run    Threat intelligence
     https://hybrid-analysis.com
     https://cuckoo.cert.ee
 
-  YARA — Scan with rules
+  YARA: Scan with rules
     # yara malware_rules.yar <TARGET_DIR>
     # yara -r malware_rules.yar /
 
-  LINUX — Trace system calls
+  LINUX: Trace system calls
     # strace -f -e trace=all -p <PID>
     # ltrace <MALWARE>
 
-  WINDOWS — API monitor
-    Process Monitor (ProcMon) — sysinternals
-    API Monitor — http://www.rohitab.com/apimonitor
+  WINDOWS: API monitor
+    Process Monitor (ProcMon): sysinternals
+    API Monitor: http://www.rohitab.com/apimonitor
 
   NETWORK ANALYSIS (in sandbox)
     # tcpdump -i eth0 -w malware_traffic.pcap
     # wireshark malware_traffic.pcap"; }
 
-_blue_mem_quick() { show_page "Memory Forensics — Quick Reference" \
-"═══════════════════════════════════════════════════════════════
-  Memory Forensics — Quick Reference                   [BLUE]
-═══════════════════════════════════════════════════════════════
+_blue_mem_quick() { show_page "Memory forensics, in short" \
+"  Memory forensics, in short
 
-  VOLATILITY 2 — Identify profile
+  VOLATILITY 2: Identify profile
     # volatility -f memory.raw imageinfo
     # volatility -f memory.raw kdbgscan
 
-  VOLATILITY 2 — Core commands
+  VOLATILITY 2: Core commands
     # volatility -f memory.raw --profile=<PROFILE> pslist
     # volatility -f memory.raw --profile=<PROFILE> pstree
     # volatility -f memory.raw --profile=<PROFILE> psscan
@@ -281,7 +269,7 @@ _blue_mem_quick() { show_page "Memory Forensics — Quick Reference" \
     # volatility -f memory.raw --profile=<PROFILE> netscan
     # volatility -f memory.raw --profile=<PROFILE> connscan
 
-  VOLATILITY 2 — Dump & analyze
+  VOLATILITY 2: Dump & analyze
     # volatility -f memory.raw --profile=<PROFILE> \\
       malfind -D ./dumps/
     # volatility -f memory.raw --profile=<PROFILE> \\
@@ -290,7 +278,7 @@ _blue_mem_quick() { show_page "Memory Forensics — Quick Reference" \
       memdump -p <PID> -D ./dumps/
     # volatility -f memory.raw --profile=<PROFILE> dlllist
 
-  VOLATILITY 3 — Commands
+  VOLATILITY 3: Commands
     # vol -f memory.raw windows.pslist
     # vol -f memory.raw windows.netscan
     # vol -f memory.raw windows.malfind

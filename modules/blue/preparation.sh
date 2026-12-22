@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
 blue_preparation() {
-show_page "📋 Preparation — Documentation Review" \
-"═══════════════════════════════════════════════════════════════
-  BLUE: Preparation — Documentation Review
-═══════════════════════════════════════════════════════════════
+show_page "Preparation: documents to review" \
+"  Preparation: documents to review
 
   KEY DOCUMENTS TO REVIEW BEFORE ENGAGEMENT
-  ──────────────────────────────────────────
+  ─────────────────────────────────────────
   [ ] Organization Chart
   [ ] Network Diagrams
   [ ] Data Flow Diagrams
@@ -27,16 +25,17 @@ show_page "📋 Preparation — Documentation Review" \
   [ ] Risk Assessment Decision Matrix
   [ ] Data and Info Disclosure Procedures
 
-  NIST CYBERSECURITY FRAMEWORK PHASES
-  ─────────────────────────────────────
-  1. IDENTIFY  — Know your assets and risks
-  2. PROTECT   — Implement safeguards
-  3. DETECT    — Identify cybersecurity events
-  4. RESPOND   — Take action on detected events
-  5. RECOVER   — Restore capabilities and services
+  FUNCTIONS OF THE NIST CYBERSECURITY FRAMEWORK 2.0
+  ─────────────────────────────────────────────────
+  1. GOVERN    Set the strategy, the roles and the policy
+  2. IDENTIFY  Know your assets and risks
+  3. PROTECT   Put safeguards in place
+  4. DETECT    Find cybersecurity events
+  5. RESPOND   Act on incidents
+  6. RECOVER   Restore capabilities and services
 
   REFERENCES
-  ───────────
+  ──────────
   NIST CSF:   http://www.nist.gov/cyberframework/
-  BLUE:       http://www.blueteamfieldmanual.com"
+  BTFM:       http://www.blueteamfieldmanual.com"
 }

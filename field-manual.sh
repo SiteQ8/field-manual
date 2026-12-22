@@ -1,19 +1,8 @@
 #!/usr/bin/env bash
-# =============================================================================
-#  ██████╗ ████████╗███████╗███╗   ███╗    ██╗
-#  ██╔══██╗╚══██╔══╝██╔════╝████╗ ████║    ██║
-#  ██████╔╝   ██║   █████╗  ██╔████╔██║    ██║
-#  ██╔══██╗   ██║   ██╔══╝  ██║╚██╔╝██║    ╚═╝
-#  ██║  ██║   ██║   ██║     ██║ ╚═╝ ██║    ██╗
-#  ╚═╝  ╚═╝   ╚═╝   ╚═╝     ╚═╝     ╚═╝    ╚═╝
-#  Red & Blue Team Field Manual: Interactive TUI
-# =============================================================================
-#  Author  : Ali AlEnezi <Site@hotmail.com>
-#  GitHub  : https://github.com/SiteQ8/field-manual
-#  Based on: BLUE (Alan White & Ben Clark)
-#            RED v2 (Ben Clark & Nick Downer)
-#  License : MIT
-# =============================================================================
+# Field Manual: a command reference for blue and red teams, in the terminal
+# Author: Ali AlEnezi <Site@hotmail.com>, https://github.com/SiteQ8/field-manual, MIT license
+# The commands come from "Blue Team Field Manual (BTFM)" by Alan White and Ben Clark
+# and "Red Team Field Manual v2 (RTFM)" by Ben Clark and Nick Downer. See NOTICE.md.
 
 set -euo pipefail
 IFS=$'\n\t'
@@ -28,17 +17,17 @@ source "$LIB_DIR/colors.sh"
 source "$LIB_DIR/ui.sh"
 source "$LIB_DIR/search.sh"
 
-# ── Dependency check ─────────────────────────────────────────────────────────
+# What it needs
 check_deps() {
     local missing=()
     command -v dialog &>/dev/null || missing+=("dialog")
     command -v bash   &>/dev/null || missing+=("bash")
     if [[ ${#missing[@]} -gt 0 ]]; then
-        echo -e "${RED}[✗] Missing: ${missing[*]}${NC}"
-        echo -e "    Install: ${YLW}sudo apt-get install ${missing[*]}${NC}"
+        echo -e "${RED}Missing: ${missing[*]}${NC}"
+        echo -e "Install it first, for example: ${YLW}sudo apt install ${missing[*]}${NC}"
         exit 1
     fi
-    # Optional clipboard
+    # A page is copied with one of these. Without them there is no offer to copy.
     if   command -v xclip  &>/dev/null; then CLIP_CMD="xclip -selection clipboard"
     elif command -v xsel   &>/dev/null; then CLIP_CMD="xsel --clipboard --input"
     elif command -v pbcopy &>/dev/null; then CLIP_CMD="pbcopy"
@@ -47,24 +36,23 @@ check_deps() {
     export CLIP_CMD
 }
 
-# ── Main menu ─────────────────────────────────────────────────────────────────
 main_menu() {
     while true; do
         local choice
         choice=$(dialog \
             --clear \
             --backtitle "$(backtitle)" \
-            --title "┤ ⚡ Field Manual v${VERSION} ├" \
-            --menu "\n  Choose a section or feature:\n" \
-            20 62 8 \
-            "1" "  🔵  BLUE  ──  Blue Team Field Manual" \
-            "2" "  🔴  RED  ──  Red Team Field Manual v2" \
-            "3" "  🔍  Search  ── Search all commands" \
-            "4" "  📋  Cheatsheet ─ Quick reference" \
-            "5" "  🌐  Ports  ── Common ports & protocols" \
-            "6" "  ℹ️   About  ── Help & info" \
-            "q" "  🚪  Quit" \
-            3>&1 1>&2 2>&3) || { clear; bye; }
+            --title " Field Manual " \
+            --menu "\n  Choose a team, or search the commands of both:\n" \
+            18 62 7 \
+            "1" "Blue team" \
+            "2" "Red team" \
+            "3" "Search all the commands" \
+            "4" "Quick reference" \
+            "5" "Ports and protocols" \
+            "6" "About" \
+            "q" "Quit" \
+            3>&1 1>&2 2>&3) || { clear; exit 0; }
 
         case "$choice" in
             1) source "$MOD_DIR/blue/menu.sh"; blue_menu ;;
@@ -73,41 +61,29 @@ main_menu() {
             4) source "$MOD_DIR/blue/quick_ref.sh"; quick_ref_menu ;;
             5) source "$MOD_DIR/red/ports.sh"; ports_menu ;;
             6) about_screen ;;
-            q) clear; bye ;;
+            q) clear; exit 0 ;;
         esac
     done
-}
-
-bye() {
-    echo -e "\n${CYN}  Stay safe out there. 🛡️${NC}\n"
-    exit 0
 }
 
 about_screen() {
     dialog \
         --backtitle "$(backtitle)" \
-        --title "  About Field Manual  " \
+        --title " About " \
         --msgbox "\n\
-  ┌────────────────────────────────────────┐\n\
-  │     FIELD MANUAL TUI  v${VERSION}            │\n\
-  │  Red & Blue Team Interactive Reference │\n\
-  ├────────────────────────────────────────┤\n\
-  │                                        │\n\
-  │  📘 SiteQ8 Blue Team Tools      │\n\
-  │     Alan White & Ben Clark             │\n\
-  │                                        │\n\
-  │  📕 RED v2 — Red Team Field Manual    │\n\
-  │     Ben Clark & Nick Downer            │\n\
-  │                                        │\n\
-  │  Author : Ali AlEnezi                  │\n\
-  │  GitHub : github.com/SiteQ8            │\n\
-  │  Email  : Site@hotmail.com             │\n\
-  │  Built  : bash + dialog                │\n\
-  │  License: MIT                          │\n\
-  │                                        │\n\
-  │  ↑↓ Navigate  ENTER Select  ESC Back   │\n\
-  └────────────────────────────────────────┘\n" \
-        24 50
+Field Manual ${VERSION}, a command reference for blue and red teams.\n\
+By Ali AlEnezi (Site@hotmail.com), MIT license.\n\
+https://github.com/SiteQ8/field-manual\n\
+\n\
+The commands come from two books:\n\
+Blue Team Field Manual (BTFM), by Alan White and Ben Clark\n\
+Red Team Field Manual v2 (RTFM), by Ben Clark and Nick Downer\n\
+\n\
+It runs none of them. Use them only on systems you own or have\n\
+written permission to test.\n\
+\n\
+Move with the arrow keys or a number, open with Enter, go back with Esc." \
+        20 76
 }
 
 check_deps

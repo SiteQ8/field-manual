@@ -5,17 +5,17 @@ blue_menu() {
     while true; do
         local c
         c=$(dialog --clear --backtitle "$(backtitle)" \
-            --title "  🔵 SiteQ8 Blue Team Tools  " \
-            --menu "\n  NIST Cybersecurity Framework:\n" 22 64 9 \
-            "1" "  📋  Preparation — Key documents & IR plan" \
-            "2" "  🔎  Identify   — Scanning & enumeration" \
-            "3" "  🛡️   Protect   — Firewalls & hardening" \
-            "4" "  👁️   Detect    — Network & log monitoring" \
-            "5" "  🚨  Respond   — Incident response" \
-            "6" "  🏥  Recover   — System recovery" \
-            "7" "  🖥️   OS Cheats — Windows & Linux" \
-            "8" "  🧬  Forensics — Memory & disk analysis" \
-            "9" "  🔑  Event IDs — Key Windows event IDs" \
+            --title " Blue team " \
+            --menu "\n  Choose one:\n" 22 64 9 \
+            "1" "Preparation: key documents and the response plan" \
+            "2" "Identify: scanning and enumeration" \
+            "3" "Protect: firewalls and hardening" \
+            "4" "Detect: network and log monitoring" \
+            "5" "Respond: incident response" \
+            "6" "Recover: system recovery" \
+            "7" "Everyday commands: Windows and Linux" \
+            "8" "Forensics: memory and disk analysis" \
+            "9" "Windows event IDs" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1) source "$MOD_DIR/blue/preparation.sh"; blue_preparation  ;;

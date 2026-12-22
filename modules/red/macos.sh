@@ -2,10 +2,8 @@
 # modules/red/macos.sh
 
 red_macos() {
-    show_page "🍎 RED — MacOS Enumeration" \
-"═══════════════════════════════════════════════════════════════
-  MacOS Enumeration                                    [RED]
-═══════════════════════════════════════════════════════════════
+    show_page "macOS enumeration" \
+"  macOS enumeration
 
   SITUATIONAL AWARENESS
     ls /Applications          Installed apps

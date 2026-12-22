@@ -5,13 +5,13 @@ red_scripting() {
     while true; do
         local c
         c=$(dialog --backtitle "$(backtitle)" \
-            --title "  📜 RED — Scripting  " \
-            --menu "\n  Scripting Reference:\n" 18 65 5 \
-            "1" "  📘  PowerShell — Basics & oneliners" \
-            "2" "  💬  Windows Batch — Scripting" \
-            "3" "  🐍  Python — Security one-liners" \
-            "4" "  🔮  Bash — Security scripts" \
-            "5" "  🦈  Scapy — Packet crafting" \
+            --title " Red team: scripting " \
+            --menu "\n  Choose one:\n" 18 65 5 \
+            "1" "PowerShell: basics and one-liners" \
+            "2" "Windows batch: scripting" \
+            "3" "Python: security one-liners" \
+            "4" "Bash: security scripts" \
+            "5" "Scapy: building packets" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1) _red_powershell ;;
@@ -23,10 +23,8 @@ red_scripting() {
     done
 }
 
-_red_powershell() { show_page "PowerShell — Security Scripting" \
-"═══════════════════════════════════════════════════════════════
-  PowerShell — Security Scripting                      [RED]
-═══════════════════════════════════════════════════════════════
+_red_powershell() { show_page "PowerShell: security scripting" \
+"  PowerShell: security scripting
 
   BASICS
     Stop-Transcript
@@ -87,10 +85,8 @@ _red_powershell() { show_page "PowerShell — Security Scripting" \
     powershell -WindowStyle Hidden -ExecutionPolicy Bypass \\
     \$Host.UI.PromptForCredential(\"<TITLE>\",\"<MSG>\",\"<USER>\",\"<DOMAIN>\")"; }
 
-_red_batch() { show_page "Windows Batch Scripting" \
-"═══════════════════════════════════════════════════════════════
-  Windows Batch Scripting                              [RED]
-═══════════════════════════════════════════════════════════════
+_red_batch() { show_page "Windows batch scripting" \
+"  Windows batch scripting
 
   NOTE: In batch files, use %% instead of % for variables.
 
@@ -130,10 +126,8 @@ _red_batch() { show_page "Windows Batch Scripting" \
     echo Done.
     endlocal"; }
 
-_red_python() { show_page "Python — Security One-Liners" \
-"═══════════════════════════════════════════════════════════════
-  Python — Security One-Liners                         [RED]
-═══════════════════════════════════════════════════════════════
+_red_python() { show_page "Python: security one-liners" \
+"  Python: security one-liners
 
   HTTP SERVER
     python3 -m http.server 8080
@@ -195,10 +189,8 @@ _red_python() { show_page "Python — Security One-Liners" \
     python3 -c \"import urllib.parse; print(urllib.parse.quote('<TEXT>'))\"
     python3 -c \"import urllib.parse; print(urllib.parse.unquote('<ENC>'))\""; }
 
-_red_bash_scripts() { show_page "Bash — Security Scripts" \
-"═══════════════════════════════════════════════════════════════
-  Bash — Security Scripts                              [RED]
-═══════════════════════════════════════════════════════════════
+_red_bash_scripts() { show_page "Bash: security scripts" \
+"  Bash: security scripts
 
   PING SWEEP
     for x in {1..254..1}; do
@@ -245,10 +237,8 @@ _red_bash_scripts() { show_page "Bash — Security Scripts" \
     history -c
     unset HISTFILE"; }
 
-_red_scapy() { show_page "Scapy — Packet Crafting" \
-"═══════════════════════════════════════════════════════════════
-  Scapy — Packet Crafting                              [RED]
-═══════════════════════════════════════════════════════════════
+_red_scapy() { show_page "Scapy: building packets" \
+"  Scapy: building packets
 
   SETUP
     # pip install scapy

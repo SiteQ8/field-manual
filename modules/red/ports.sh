@@ -5,14 +5,14 @@ ports_menu() {
     while true; do
         local c
         c=$(dialog --backtitle "$(backtitle)" \
-            --title "  🌐 Ports & Protocols Reference  " \
-            --menu "\n  Select port category:\n" 18 65 6 \
-            "1" "  🔢  Common Ports — Top 50" \
-            "2" "  🏥  Healthcare Protocols" \
-            "3" "  🏭  SCADA / ICS Protocols" \
-            "4" "  🌐  IPv4 Reference — Subnets" \
-            "5" "  🌍  IPv6 Reference" \
-            "6" "  📡  TTL Fingerprinting" \
+            --title " Ports and protocols " \
+            --menu "\n  Choose one:\n" 18 65 6 \
+            "1" "Common ports" \
+            "2" "Healthcare protocols" \
+            "3" "SCADA and ICS protocols" \
+            "4" "IPv4: ranges and subnets" \
+            "5" "IPv6" \
+            "6" "TTL fingerprinting" \
             3>&1 1>&2 2>&3) || return 0
         case "$c" in
             1) _ports_common ;;
@@ -25,10 +25,8 @@ ports_menu() {
     done
 }
 
-_ports_common() { show_page "Common Ports — Top 50" \
-"═══════════════════════════════════════════════════════════════
-  Common Ports                                         [RED]
-═══════════════════════════════════════════════════════════════
+_ports_common() { show_page "Common ports" \
+"  Common ports
 
   PORT   SERVICE
   ─────  ────────────────────────────────
@@ -92,10 +90,8 @@ _ports_common() { show_page "Common Ports — Top 50" \
   9200   Elasticsearch
   27017  MongoDB"; }
 
-_ports_healthcare() { show_page "Healthcare Protocols & Ports" \
-"═══════════════════════════════════════════════════════════════
-  Healthcare Protocols & Ports                         [RED]
-═══════════════════════════════════════════════════════════════
+_ports_healthcare() { show_page "Healthcare protocols" \
+"  Healthcare protocols
 
   PORT   SERVICE
   ─────  ─────────────────────────────────
@@ -135,10 +131,8 @@ _ports_healthcare() { show_page "Healthcare Protocols & Ports" \
   8443   HTTPS Alt
   11112  DICOM Alt"; }
 
-_ports_scada() { show_page "SCADA / ICS Protocols & Ports" \
-"═══════════════════════════════════════════════════════════════
-  SCADA / ICS Protocols & Ports                        [RED]
-═══════════════════════════════════════════════════════════════
+_ports_scada() { show_page "SCADA and ICS protocols" \
+"  SCADA and ICS protocols
 
   PORT        SERVICE
   ─────────   ─────────────────────────────────
@@ -168,37 +162,35 @@ _ports_scada() { show_page "SCADA / ICS Protocols & Ports" \
 
   IMPORTANT PROTOCOLS
   ───────────────────
-  Modbus     — Most widely deployed ICS protocol
-  DNP3       — Common in electric utilities + water
-  PROFINET   — Siemens industrial Ethernet
-  EtherNet/IP — Rockwell/Allen-Bradley
-  BACnet     — Building automation (HVAC, lighting)
-  OPC UA     — Machine-to-machine communication
+  Modbus     Most widely deployed ICS protocol
+  DNP3       Common in electric utilities and water
+  PROFINET   Siemens industrial Ethernet
+  EtherNet/IP Rockwell/Allen-Bradley
+  BACnet     Building automation (HVAC, lighting)
+  OPC UA     Machine-to-machine communication
 
   SHODAN QUERIES (find exposed ICS)
-  ───────────────────────────────────
+  ─────────────────────────────────
   port:502        (Modbus)
   port:102        (Siemens S7)
   port:20000      (DNP3)
   port:44818      (EtherNet/IP)
   port:47808      (BACnet)"; }
 
-_ports_ipv4() { show_page "IPv4 Reference — Subnets & Ranges" \
-"═══════════════════════════════════════════════════════════════
-  IPv4 Reference — Classful Ranges                     [RED]
-═══════════════════════════════════════════════════════════════
+_ports_ipv4() { show_page "IPv4: ranges and subnets" \
+"  IPv4: ranges and subnets
 
   CLASSFUL RANGES
-    0.0.0.0   – 127.255.255.255    Class A
-    128.0.0.0 – 191.255.255.255    Class B
-    192.0.0.0 – 223.255.255.255    Class C
-    224.0.0.0 – 239.255.255.255    Class D (Multicast)
-    240.0.0.0 – 255.255.255.255    Class E (Reserved)
+    0.0.0.0   to 127.255.255.255    Class A
+    128.0.0.0 to 191.255.255.255    Class B
+    192.0.0.0 to 223.255.255.255    Class C
+    224.0.0.0 to 239.255.255.255    Class D (Multicast)
+    240.0.0.0 to 255.255.255.255    Class E (Reserved)
 
   RESERVED PRIVATE RANGES (RFC1918)
-    10.0.0.0    – 10.255.255.255   Class A
-    172.16.0.0  – 172.31.255.255   Class B
-    192.168.0.0 – 192.168.255.255  Class C
+    10.0.0.0    to 10.255.255.255   Class A
+    172.16.0.0  to 172.31.255.255   Class B
+    192.168.0.0 to 192.168.255.255  Class C
 
   SUBNET REFERENCE
     CIDR  Netmask            Hosts
@@ -218,9 +210,9 @@ _ports_ipv4() { show_page "IPv4 Reference — Subnets & Ranges" \
     Given: 1.1.1.101/28
 
     /28 = 255.255.255.240
-    256 - 240 = 16 → ranges of 16
+    256 - 240 = 16, so the ranges are of 16
     Ranges: 1.1.1.0, 1.1.1.16, 1.1.1.32, ...
-    Host falls in: 1.1.1.96 – 1.1.1.111
+    Host falls in: 1.1.1.96 to 1.1.1.111
 
   LOOPBACK
     127.0.0.0/8   Loopback range
@@ -229,10 +221,8 @@ _ports_ipv4() { show_page "IPv4 Reference — Subnets & Ranges" \
   LINK-LOCAL
     169.254.0.0/16  APIPA (auto-assigned when no DHCP)"; }
 
-_ports_ipv6() { show_page "IPv6 Reference" \
-"═══════════════════════════════════════════════════════════════
-  IPv6 Reference                                       [RED]
-═══════════════════════════════════════════════════════════════
+_ports_ipv6() { show_page "IPv6" \
+"  IPv6
 
   BROADCAST / MULTICAST ADDRESSES
     ff02::1    All link-local nodes
@@ -255,7 +245,7 @@ _ports_ipv6() { show_page "IPv6 Reference" \
     ::1/128      Loopback
 
   NOTATION RULES
-    Leading zeros can be omitted:  0042 → 42
+    Leading zeros can be omitted:  0042 becomes 42
     Consecutive zeros compressed:  :: (once per address)
     Example: 2001:0db8:0000:0000:0000:0000:0000:0001
           = 2001:db8::1
@@ -267,14 +257,12 @@ _ports_ipv6() { show_page "IPv6 Reference" \
     # nmap -6 <IPv6_ADDRESS>
     # nmap -6 -sV fe80::1%eth0"; }
 
-_ports_ttl() { show_page "TTL Fingerprinting" \
-"═══════════════════════════════════════════════════════════════
-  TTL Fingerprinting                                   [RED]
-═══════════════════════════════════════════════════════════════
+_ports_ttl() { show_page "TTL fingerprinting" \
+"  TTL fingerprinting
 
   TYPICAL DEFAULT TTL VALUES
     OS / Device              Default TTL
-    ─────────────────────────────────────
+    ────────────────────────────────────
     Linux (most)             64
     macOS / BSD              64
     Windows 7/8/10/11        128
@@ -291,8 +279,8 @@ _ports_ttl() { show_page "TTL Fingerprinting" \
     ping -c 4 <TARGET>
 
     # Each hop reduces TTL by 1
-    # So if you see TTL=119 → likely Windows (128 - 9 hops = 119)
-    # If you see TTL=55 → likely Linux (64 - 9 hops = 55)
+    # So a TTL of 119 is likely Windows (128 - 9 hops = 119)
+    # and a TTL of 55 is likely Linux (64 - 9 hops = 55)
 
   NMAP OS DETECTION (more accurate)
     nmap -O <TARGET>

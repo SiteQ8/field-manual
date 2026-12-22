@@ -113,7 +113,8 @@ button, input { font: inherit; color: inherit; }
 .copy.done { background: var(--team); border-color: var(--team); color: var(--bar); font-weight: 600; }
 .group pre { margin: 8px 0 0; padding: 12px 16px; background: var(--code); color: var(--code-ink); border-radius: 4px; font: 400 .9375rem/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .group code { font: inherit; }
-.group pre span { color: var(--note); }
+.group pre .l { display: block; padding-inline-start: var(--in); text-indent: calc(-1 * var(--in)); }
+.group pre .c { color: var(--note); }
 mark { background: var(--hit); color: var(--hit-ink); }
 .none { margin-top: 24px; max-width: 60ch; color: var(--soft); }
 
@@ -192,7 +193,7 @@ mark { background: var(--hit); color: var(--hit-ink); }
 const BLUE = [
 {id:'bl-prep',label:'Preparation',desc:'Key documents, NIST functions, response phases and audit policy',cmds:[
 {g:'Documents',t:'Key documents to have at hand',c:'Organization Chart\nNetwork Diagrams\nData Flow Diagrams\nCritical Asset / Data / Services List\nRules of Engagement (ROE)\nIncident Response Plan\nBusiness Continuity Plan\nDisaster Recovery Plan'},
-{g:'Frameworks',t:'NIST Cybersecurity Framework functions',c:'1. Identify   know assets, risks and governance\n2. Protect    put safeguards in place\n3. Detect     find cybersecurity events\n4. Respond    act on incidents\n5. Recover    restore capabilities and services'},
+{g:'Frameworks',t:'Functions of the NIST Cybersecurity Framework 2.0',c:'1. Govern     set the strategy, the roles and the policy\n2. Identify   know assets and risks\n3. Protect    put safeguards in place\n4. Detect     find cybersecurity events\n5. Respond    act on incidents\n6. Recover    restore capabilities and services'},
 {g:'Frameworks',t:'Incident response phases',c:'1. Preparation\n2. Identification\n3. Containment\n4. Eradication\n5. Recovery\n6. Lessons learned'},
 {g:'Audit policy',t:'Record every audit event (Windows)',c:'auditpol /set /category:* /success:enable /failure:enable'},
 {g:'Audit policy',t:'Check the current policy',c:'auditpol /get /category:*'},
@@ -247,7 +248,7 @@ const BLUE = [
 {g:'tcpdump',t:'Find passwords sent in clear text',c:"tcpdump -n -A -s0 port http or port ftp or port smtp -lA | egrep -i -B5 'pass=|pwd=|login='"},
 {g:'tcpdump',t:'DNS traffic',c:'tcpdump -i eth0 -c 100 -tttt udp port 53'},
 {g:'TShark',t:'DNS query names',c:'tshark -n -e ip.src -e dns.qry.name -E separator=";" -T fields port 53'},
-{g:'TShark',t:'HTTP host and path',c:'tshark -R http.request -T fields -E separator=";" -e http.host -e http.request.uri'},
+{g:'TShark',t:'HTTP host and path',c:'tshark -Y http.request -T fields -E separator=";" -e http.host -e http.request.uri'},
 {g:'TShark',t:'Top talkers in a live capture',c:"tshark -n -c 150 | awk '{print $4}' | sort | uniq -c | sort -nr"},
 {g:'Snort',t:'Test the configuration file',c:'snort -T -c /etc/snort/snort.conf'},
 {g:'Snort',t:'Run as an IDS on the console',c:'snort -q -A console -i eth0 -c /etc/snort/snort.conf'},
@@ -347,7 +348,7 @@ const RED = [
 {g:'Google',t:'Sensitive file types',c:'filetype:env "DB_PASSWORD"\nfiletype:sql "INSERT INTO"\nfiletype:log username password\nfiletype:yml database password'},
 {g:'Google',t:'Admin panels',c:'intitle:"admin panel" site:<DOMAIN>\ninurl:"/wp-admin" site:<DOMAIN>\ninurl:"/phpmyadmin" site:<DOMAIN>'},
 {g:'Google',t:'Directory listings',c:'intitle:"index of" site:<DOMAIN>\nintitle:"index of" /backup\nintitle:"index of" /uploads'},
-{g:'Shodan',t:'By organisation or domain',c:'org:"<COMPANY>"\nhostname:<DOMAIN>\nssl:<DOMAIN>\nport:3389 country:US\nvuln:CVE-2021-44228'},
+{g:'Shodan',t:'By organization or domain',c:'org:"<COMPANY>"\nhostname:<DOMAIN>\nssl:<DOMAIN>\nport:3389 country:US\nvuln:CVE-2021-44228'},
 {g:'Mail records',t:'SPF and DMARC',c:'dig TXT <DOMAIN> | grep spf\ndig TXT _dmarc.<DOMAIN>'},
 ]},
 {id:'re-windows',label:'Windows',desc:'Host, accounts, passwords, persistence and remote execution',cmds:[
@@ -363,9 +364,9 @@ const RED = [
 {g:'Passwords',t:'Passwords in the registry',c:'reg query HKLM /f password /t REG_SZ /s\nreg query HKCU /f password /t REG_SZ /s'},
 {g:'Passwords',t:'Saved PuTTY sessions',c:'reg query HKCU\\Software\\SimonTatham\\Putty\\Sessions'},
 {g:'Shadow copy',t:'Volume shadow copy',c:'vssadmin list shadows\nwmic shadowcopy call create Volume=c:\\\nmklink /D C:\\restore \\\\?\\GLOBALROOT\\Device\\HarddiskVolumeShadowCopy1\\'},
-{g:'Defences',t:'Disable Windows Defender',c:'sc config WinDefend start= disabled && sc stop WinDefend\nSet-MpPreference -DisableRealtimeMonitoring $true'},
-{g:'Defences',t:'Disable the firewall, all profiles',c:'netsh advfirewall set allprofiles state off'},
-{g:'Defences',t:'Clear the event logs',c:'wevtutil cl Application && wevtutil cl Security && wevtutil cl System'},
+{g:'Defenses',t:'Disable Windows Defender',c:'sc config WinDefend start= disabled && sc stop WinDefend\nSet-MpPreference -DisableRealtimeMonitoring $true'},
+{g:'Defenses',t:'Disable the firewall, all profiles',c:'netsh advfirewall set allprofiles state off'},
+{g:'Defenses',t:'Clear the event logs',c:'wevtutil cl Application && wevtutil cl Security && wevtutil cl System'},
 {g:'Persistence',t:'Scheduled task, daily at 9',c:'schtasks /Create /F /SC DAILY /ST 09:00 /TN OfficeUpdater /TR <FILE>'},
 {g:'Persistence',t:'Run key at logon (HKCU)',c:'reg ADD HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /V OfficeUpdater /t REG_SZ /F /D <FILE>'},
 {g:'Persistence',t:'Scheduled task as SYSTEM',c:'schtasks /Create /F /RU system /SC ONLOGON /TN OfficeUpdater /TR <FILE>'},
@@ -522,7 +523,11 @@ function hit(text, q) {
   }
   return out + esc(text.slice(from));
 }
-const code = (text, q) => text.split('\n').map((l) => (/^\s*#/.test(l) ? `<span>${hit(l, q)}</span>` : hit(l, q))).join('\n');
+/* a line that is too long goes on under its own text, and under the second column when it has one */
+const code = (text, q) => text.split('\n').map((l, i, all) => {
+  const column = l.match(/^\S+ {2,}(?=\S)/);
+  return `<span class="${/^\s*#/.test(l) ? 'l c' : 'l'}" style="--in: ${column ? column[0].length : 2}ch">${hit(l, q)}${i < all.length - 1 ? '\n' : ''}</span>`;
+}).join('');
 
 const entry = (c, q) => `<li>
   <div class="top-line"><h3>${hit(c.t, q)}</h3><button type="button" class="copy" aria-label="Copy: ${esc(c.t)}">Copy</button></div>
@@ -550,8 +555,8 @@ function home() {
 <h1>Commands for blue and red teams</h1>
 <p>${count(total, 'entry')} in ${SECTIONS.length} sections. Open a section, or search for a tool, a port or an event number. The whole manual is in this page, so it works without a connection.</p>
 <div class="book">
-  <section class="page" id="blue" data-team="blue"><h2>Blue team</h2><p>Defence, from preparation to recovery</p><ul class="toc">${toc(BLUE)}</ul></section>
-  <section class="page" id="red" data-team="red"><h2>Red team</h2><p>Testing, with the permission of the owner</p><ul class="toc">${toc(RED)}</ul></section>
+  <section class="page" id="blue" data-team="blue"><h2>Blue team</h2><p>Defense, from preparation to recovery</p><ul class="toc">${toc(BLUE)}</ul></section>
+  <section class="page" id="red" data-team="red"><h2>Red team</h2><p>Testing, with the owner’s permission</p><ul class="toc">${toc(RED)}</ul></section>
 </div>
 </div>`;
 }
@@ -567,7 +572,7 @@ function results(q) {
     .map((s) => ({ s, cmds: s.cmds.filter((c) => `${c.g} ${c.t} ${c.c}`.toLowerCase().includes(q)) })).filter((x) => x.cmds.length);
   const n = found.reduce((a, x) => a + x.cmds.length, 0);
   const where = team === 'all' ? 'both teams' : `the ${TEAM[team].toLowerCase()}`;
-  main.innerHTML = `<div class="wrap view">${side('')}<div class="body"><a class="up" href="#">All sections</a><h1>${n ? count(n, 'entry') : 'Nothing found'}</h1><p role="status">${n ? `For “${esc(q)}” in ${where}` : `No entry holds “${esc(q)}” in ${where}. Try the name of a tool, a port or an event number, such as nmap, 445 or 4625.`}</p>${found.map((x) => groups(x.cmds, q, x.s.team, x.s)).join('')}</div></div>`;
+  main.innerHTML = `<div class="wrap view">${side('')}<div class="body"><a class="up" href="#">All sections</a><h1>${n ? count(n, 'entry') : 'Nothing found'}</h1><p role="status">${n ? `For “${esc(q)}” in ${where}` : `No entry of ${team === 'all' ? 'either team' : where} holds “${esc(q)}”. Try the name of a tool, a port or an event number, such as nmap, 445 or 4625.`}</p>${found.map((x) => groups(x.cmds, q, x.s.team, x.s)).join('')}</div></div>`;
 }
 
 function draw() {
@@ -623,9 +628,9 @@ draw();
   <div class="sq-card">
     <p class="sq-n"></p>
     <div aria-live="polite">
-      <div class="sq-step" data-at="#srch" hidden><h2><span data-l="ar" lang="ar" dir="rtl">البحث</span><span data-l="en" lang="en" dir="ltr">Search</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب اسم أداة أو رقم منفذ أو رقم حدث، فتظهر الأوامر التي ورد فيها.</span><span data-l="en" lang="en" dir="ltr">Type a tool, a port or an event number, and every entry that holds it appears.</span></p></div>
+      <div class="sq-step" data-at="#srch" hidden><h2><span data-l="ar" lang="ar" dir="rtl">البحث</span><span data-l="en" lang="en" dir="ltr">Search</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب اسم أداة أو رقم منفذ أو رقم حدث، فيظهر كل أمر ورد فيه.</span><span data-l="en" lang="en" dir="ltr">Type a tool, a port or an event number, and every entry that holds it appears.</span></p></div>
       <div class="sq-step" data-at=".filters" hidden><h2><span data-l="ar" lang="ar" dir="rtl">نطاق البحث</span><span data-l="en" lang="en" dir="ltr">Where to search</span></h2><p><span data-l="ar" lang="ar" dir="rtl">ابحث في أوامر الفريقين معا، أو في أوامر فريق واحد.</span><span data-l="en" lang="en" dir="ltr">Search both teams, or only one of them.</span></p></div>
-      <div class="sq-step" data-at="#blue" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الفريق الأزرق</span><span data-l="en" lang="en" dir="ltr">Blue team</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أوامر الدفاع مرتبة من الاستعداد إلى التعافي، والرقم أمام كل قسم هو عدد ما فيه.</span><span data-l="en" lang="en" dir="ltr">Defence, from preparation to recovery. The number beside a section counts its entries.</span></p></div>
+      <div class="sq-step" data-at="#blue" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الفريق الأزرق</span><span data-l="en" lang="en" dir="ltr">Blue team</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أوامر الدفاع مرتبة من الاستعداد إلى التعافي، والرقم أمام كل قسم هو عدد ما فيه.</span><span data-l="en" lang="en" dir="ltr">Defense, from preparation to recovery. The number beside a section counts its entries.</span></p></div>
       <div class="sq-step" data-at="#red" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الفريق الأحمر</span><span data-l="en" lang="en" dir="ltr">Red team</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أوامر الاختبار، ولا تستعمل إلا في نظام تملكه أو لديك إذن مكتوب باختباره.</span><span data-l="en" lang="en" dir="ltr">Commands for testing, only for systems you own or have written permission to test.</span></p></div>
       <div class="sq-step" data-at="#blue [href=&quot;#bl-events&quot;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">افتح قسما</span><span data-l="en" lang="en" dir="ltr">Open a section</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط اسم القسم لترى أوامره كاملة، وأمام كل أمر زر ينسخه.</span><span data-l="en" lang="en" dir="ltr">Choose a name to see its commands in full. Each has a button that copies it.</span></p></div>
     </div>
