@@ -45,7 +45,7 @@ _blue_iptables() { show_page "iptables: Linux firewall" \
     # iptables -A INPUT -p tcp -s 10.10.10.10 \\
         --dport 22 -j DROP
 
-  LOCKDOWN (block all)
+  LOCKDOWN (block all, your own SSH session too)
     # iptables -P INPUT DROP
     # iptables -P OUTPUT DROP
     # iptables -P FORWARD DROP

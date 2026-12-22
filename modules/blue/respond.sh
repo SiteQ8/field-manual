@@ -138,17 +138,24 @@ _blue_isolation() { show_page "Network isolation" \
     C:\> netsh interface set interface \\
          name=\"<ADAPTER_NAME>\" admin=disabled
 
-  LINUX: Drop all traffic immediately
+  LINUX: Let only the response host in
+    (in this order your own SSH session stays open)
+    # iptables -I INPUT 1 -s <IR_WORKSTATION_IP> \\
+      -p tcp --dport 22 -j ACCEPT
+    # iptables -I INPUT 2 -j DROP
+    # iptables -I OUTPUT 1 -d <IR_WORKSTATION_IP> \\
+      -p tcp --sport 22 -j ACCEPT
+    # iptables -I OUTPUT 2 -j DROP
+    # iptables -I FORWARD 1 -j DROP
+    # for c in INPUT OUTPUT FORWARD; do \\
+      ip6tables -I \$c 1 -j DROP; done
+
+  LINUX: Drop all traffic
+    (this ends your own SSH session too: type it at the console)
     # iptables -P INPUT DROP
     # iptables -P OUTPUT DROP
     # iptables -P FORWARD DROP
     # iptables -F
-
-  LINUX: Allow only SSH from IR workstation
-    # iptables -A INPUT -s <IR_WORKSTATION_IP> \\
-      -p tcp --dport 22 -j ACCEPT
-    # iptables -A OUTPUT -d <IR_WORKSTATION_IP> \\
-      -p tcp --sport 22 -j ACCEPT
 
   LINUX: Take down interface
     # ip link set eth0 down

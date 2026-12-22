@@ -45,7 +45,7 @@ You can also search the files directly:
 grep -ri 'sqlmap' modules/
 ```
 
-`bash tests/menus.sh` opens every item of the menus and checks that its page comes up. It needs neither `dialog` nor a screen.
+`bash tests/menus.sh` opens every item of the menus and checks that its page comes up. It needs neither `dialog` nor a screen. `sudo python3 tests/isolation.py` runs the Linux isolation commands in a small network of its own, line by line, and checks that your own session lives through all of them and nobody else’s does.
 
 ## What it holds
 
@@ -72,7 +72,7 @@ grep -ri 'sqlmap' modules/
 | Reverse shells | Listeners, shells by language, TTY upgrade, file transfer |
 | Scripting | PowerShell, batch, Python, Bash, Scapy |
 
-The terminal version adds pages the browser does not have: Nessus, AppLocker and IPsec, everyday Windows and Linux commands, macOS, healthcare ports, post exploitation, and a short sheet for quick reference.
+The terminal version adds pages the browser does not have: Nessus, AppLocker and IPsec, everyday Windows and Linux commands, macOS, healthcare ports, post-exploitation, and a short sheet for quick reference.
 
 ## Before you use it
 
