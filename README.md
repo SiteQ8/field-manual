@@ -91,7 +91,7 @@ The commands come from two books, "Blue Team Field Manual (BTFM)" by Alan White 
 
 Field Manual is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a command changes, as the Volatility commands did in version 3, it is corrected here first and the examples in the chapters are checked against it. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Commands change from one version to the next, as those of Volatility did in version 3, so any command the book mentions is looked up here before it goes to print. It adds:
 
 - Firewall and audit policy commands for Windows and Linux (chapter 8, Network and Cloud Security, Residency and Sovereignty)
 - The Windows event numbers that detection rules start from (chapter 19, Security Operations, Threat Intelligence and Incident Response)
@@ -114,7 +114,7 @@ The [About page](https://siteq8.github.io/field-manual/about/) shows where each 
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين تتغير صيغة أمر، كما تغيرت أوامر Volatility في إصدارها الثالث، يصحح الأمر هنا أولا ثم تراجع عليه أمثلة الفصول.
+تتغير صيغ الأوامر بين إصدار وآخر، كما تغيرت أوامر Volatility في إصدارها الثالث، فكل أمر يذكره الكتاب يراجع على هذا المرجع قبل الطباعة.
 
 - أوامر جدار الحماية وسياسة التدقيق في ويندوز ولينكس (الفصل 8، أمن الأنظمة ونقاط النهاية)
 - أرقام أحداث ويندوز التي تبدأ منها قواعد الكشف (الفصل 14، مراقبة الأمن والعمليات الأمنية)
