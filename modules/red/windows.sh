@@ -277,7 +277,7 @@ _red_win_reg() { show_page "Windows — Registry & Misc Config" \
   DISABLE WINDOWS DEFENDER
     sc config WinDefend start= disabled
     sc stop WinDefend
-    Set-MpPreference -DisableRealtimeMonitoring \\$true
+    Set-MpPreference -DisableRealtimeMonitoring \$true
     \"%ProgramFiles%\\Windows Defender\\MpCmdRun.exe\" -RemoveDefinitions -All
 
   EVENT LOG MANIPULATION

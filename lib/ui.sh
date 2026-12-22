@@ -28,7 +28,7 @@ show_page() {
             --backtitle "$(backtitle)" \
             --title "  📋 Copy  " \
             --yesno "\n  Copy commands to clipboard?" \
-            7 40 2>&1 >/dev/tty; then
+            7 40 >/dev/tty 2>&1; then
             printf '%s\n' "$content" | $CLIP_CMD
             dialog --backtitle "$(backtitle)" \
                    --title " ✅ " --infobox "\n  Copied!\n" 5 22

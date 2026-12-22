@@ -24,7 +24,7 @@ red_menu() {
             2)  source "$MOD_DIR/red/windows.sh";  red_windows   ;;
             3)  source "$MOD_DIR/red/linux.sh";    red_linux     ;;
             4)  source "$MOD_DIR/red/macos.sh";    red_macos     ;;
-            5)  ports_menu ;;
+            5)  source "$MOD_DIR/red/ports.sh";    ports_menu    ;;
             6)  source "$MOD_DIR/red/exploit.sh";  red_exploit   ;;
             7)  source "$MOD_DIR/red/postex.sh";   red_postex    ;;
             8)  source "$MOD_DIR/red/creds.sh";    red_creds     ;;

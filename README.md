@@ -45,6 +45,8 @@ You can also search the files directly:
 grep -ri 'sqlmap' modules/
 ```
 
+`bash tests/menus.sh` opens every item of the menus and checks that its page comes up. It needs neither `dialog` nor a screen.
+
 ## What it holds
 
 | Blue team | In it |

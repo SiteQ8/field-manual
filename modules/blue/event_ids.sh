@@ -105,5 +105,5 @@ blue_event_ids() {
   ─────────────────────
   # wevtutil qe Security /q:\"*[System[(EventID=4624)]]\" /c:50 /rd:true /f:text
   # wevtutil qe Security /q:\"*[System[(EventID=4625)]]\" /f:text
-  # Get-EventLog Security | ? {\\$_.EventId -in 4720,4726} | Select *"
+  # Get-EventLog Security | ? {\$_.EventId -in 4720,4726} | Select *"
 }

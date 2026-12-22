@@ -52,7 +52,7 @@ _blue_ir_windows() { show_page "IR Triage — Windows" \
             Sort LastWriteTime -Desc | Select -first 50
 
   TEMP & APPDATA EXECUTABLES
-    PS C:\> Get-ChildItem \\$env:TEMP, \\$env:APPDATA \\
+    PS C:\> Get-ChildItem \$env:TEMP, \$env:APPDATA \\
             -Recurse -Include *.exe,*.dll,*.bat,*.ps1
 
   LOGGED IN USERS
@@ -64,7 +64,7 @@ _blue_ir_windows() { show_page "IR Triage — Windows" \
 
   SERVICES
     C:\> sc query type= all state= all
-    C:\> Get-Service | Where-Object {\\$_.Status -eq 'Running'}
+    C:\> Get-Service | Where-Object {\$_.Status -eq 'Running'}
 
   RECENT EVENT LOGS (PowerShell)
     PS C:\> Get-EventLog -LogName Security -Newest 50

