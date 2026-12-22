@@ -91,7 +91,7 @@ button, input { font: inherit; color: inherit; }
 .toc li { border-top: 1px solid var(--rule); }
 .toc b { font-weight: 600; font-size: 1.0625rem; }
 .toc small { grid-row: 2; grid-column: 1 / -1; color: var(--team-text); font-size: .875rem; line-height: 1.5; }
-.toc i { font-style: normal; font-variant-numeric: tabular-nums; color: var(--team-text); }
+.toc i { font-style: normal; color: var(--team-text); }
 
 /* a section, and the results of a search */
 .view { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 56px; padding-block: 40px 72px; align-items: start; }
@@ -99,7 +99,6 @@ button, input { font: inherit; color: inherit; }
 .side p { padding: 8px 12px; color: var(--team-text); font-weight: 600; font-size: .9375rem; }
 .side ul + p { margin-top: 16px; }
 .side a { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 4px; color: var(--soft); font-size: .9375rem; line-height: 1.4; text-decoration: none; }
-.side a span { font-variant-numeric: tabular-nums; }
 .side [aria-current] { background: var(--page); color: var(--ink); }
 .up { display: none; }
 .body h1 { color: var(--team-text, var(--ink)); font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.2; letter-spacing: -.01em; }
@@ -526,7 +525,7 @@ function hit(text, q) {
 const code = (text, q) => text.split('\n').map((l) => (/^\s*#/.test(l) ? `<span>${hit(l, q)}</span>` : hit(l, q))).join('\n');
 
 const entry = (c, q) => `<li>
-  <div class="top-line"><h3>${hit(c.t, q)}</h3><button type="button" class="copy">Copy</button></div>
+  <div class="top-line"><h3>${hit(c.t, q)}</h3><button type="button" class="copy" aria-label="Copy: ${esc(c.t)}">Copy</button></div>
   <pre><code>${code(c.c, q)}</code></pre>
 </li>`;
 
@@ -583,8 +582,10 @@ async function copy(button) {
     const box = document.createElement('textarea');
     box.value = text; document.body.append(box); box.select(); document.execCommand('copy'); box.remove();
   }
-  button.textContent = 'Copied'; button.classList.add('done');
-  setTimeout(() => { button.textContent = 'Copy'; button.classList.remove('done'); }, 1500);
+  if (button.classList.contains('done')) return;
+  const name = button.getAttribute('aria-label');
+  button.textContent = 'Copied'; button.setAttribute('aria-label', 'Copied'); button.classList.add('done');
+  setTimeout(() => { button.textContent = 'Copy'; button.setAttribute('aria-label', name); button.classList.remove('done'); }, 1500);
 }
 
 let wait;
@@ -609,7 +610,7 @@ draw();
   <div class="sq-in">
     <img src="about/mark.svg" width="52" height="52" alt="">
     <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
-    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">Field Manual عمل مستقل لعلي العنزي ولا يمثل مؤلفي BTFM وRTFM وهما الكتابان اللذان أخذت منهما الأوامر، وهو للتعلم ولاختبار أنظمة تملكها أو لديك إذن مكتوب باختبارها، والصفحة لا تشغل أي أمر بل تعرضه لتنسخه.</span><span data-l="en" lang="en" dir="ltr">Field Manual is independent work by Ali AlEnezi and does not represent the authors of BTFM and RTFM, the two books its commands come from. It is for learning, and for systems you own or have written permission to test. The page runs nothing: it shows a command and copies it.</span></p>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">Field Manual عمل مستقل لعلي العنزي ولا يمثل مؤلفي BTFM وRTFM وهما الكتابان اللذان جاءت منهما الأوامر، وهو للتعلم ولاختبار أنظمة تملكها أو لديك إذن مكتوب باختبارها، والصفحة لا تشغل أي أمر بل تعرضه لتنسخه.</span><span data-l="en" lang="en" dir="ltr">Field Manual is independent work by Ali AlEnezi and does not represent the authors of BTFM and RTFM, the two books its commands come from. It is for learning, and for systems you own or have written permission to test. The page runs nothing: it shows a command and copies it.</span></p>
     <div class="sq-go">
       <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
       <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
