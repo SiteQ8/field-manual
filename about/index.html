@@ -1,82 +1,48 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About Field Manual</title>
-<meta name="description" content="Field Manual is a command reference for blue and red teams, in the browser and in the terminal, and it works without a connection.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Field Manual | The command you need in the middle of the job</title>
+<meta name="description" content="The command you need in the middle of the job, and it works offline.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://siteq8.github.io/field-manual/about/">
-<link rel="alternate" hreflang="en" href="https://siteq8.github.io/field-manual/about/">
 <link rel="alternate" hreflang="ar" href="https://siteq8.github.io/field-manual/about/ar/">
+<link rel="alternate" hreflang="en" href="https://siteq8.github.io/field-manual/about/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Field Manual">
-<meta property="og:description" content="Field Manual is a command reference for blue and red teams, in the browser and in the terminal, and it works without a connection.">
+<meta property="og:title" content="Field Manual | The command you need in the middle of the job">
+<meta property="og:description" content="The command you need in the middle of the job, and it works offline.">
 <meta property="og:url" content="https://siteq8.github.io/field-manual/about/">
-<meta property="og:image" content="https://siteq8.github.io/field-manual/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/field-manual/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="page.css">
+<script src="film.js" defer></script>
+<script src="copy.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../"><img src="mark.svg" width="44" height="44" alt=""><span>Field Manual</span></a>
-    <div class="ends">
-      <a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../">Open the tool</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1 class="long">About <span class="name">Field Manual</span></h1>
-        <p class="lead">Field Manual is a command reference for blue and red teams, in the browser and in the terminal, and it works without a connection.</p>
-        <p class="lead">Its information is used to update Ali AlEnezi’s textbook, Cybersecurity in the Gulf.</p>
-        <p class="actions"><a class="btn" href="https://cyberingulf.3li.info/">The book’s website</a> <a class="textlink" href="https://gulfcyber.3li.info/">His Arabic reference book</a></p>
-      </div>
-      <div class="stage">
-        <a class="screen" href="../" tabindex="-1" aria-hidden="true"><img src="shot-en.webp" width="1200" height="750" alt=""></a>
-        <a class="books" href="https://cyberingulf.3li.info/"><img src="books-en.webp" width="800" height="674" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-  <section class="adds" aria-labelledby="adds">
-    <div class="wrap">
-      <div class="adds-head"><h2 id="adds">What the tool adds to the book</h2><p>Commands change from one version to the next, as those of Volatility did in version 3, so any command the book mentions is looked up here before it goes to print.</p></div>
-      <div class="flow">
-      <p class="flow-h"><a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a></p>
-      <ul class="flow-adds"><li>Firewall and audit policy commands for Windows and Linux</li><li>The Windows event numbers that detection rules start from</li><li>Triage, isolation and evidence commands for the first hour of an incident</li><li>Both teams in one place, for exercises where defenders and testers work together</li></ul>
-      <svg class="flow-lines" viewBox="0 0 100 23" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 2.88C48 2.88 52 7.5 100 7.5"/><path d="M0 8.62C48 8.62 52 18.5 100 18.5"/><path d="M0 14.38C48 14.38 52 18.5 100 18.5"/><path d="M0 20.12C48 20.12 52 19.5 100 19.5"/></svg>
-      <ol class="flow-toc n23"><li><span class="n">1</span> <span class="t">The Gulf as a Cyber Theatre</span></li><li><span class="n">2</span> <span class="t">Threat Actors and Landmark Incidents</span></li><li><span class="n">3</span> <span class="t">National Cybersecurity Governance</span></li><li><span class="n">4</span> <span class="t">Laws, Regulations, and Standards</span></li><li><span class="n">5</span> <span class="t">Principles of Security Engineering and Risk</span></li><li><span class="n">6</span> <span class="t">Identity, Access and National Digital Identity</span></li><li><span class="n">7</span> <span class="t">Cryptography and Trust Infrastructure</span></li><li class="on"><span class="n">8</span> <span class="t">Network and Cloud Security, Residency and Sovereignty</span><ul class="own"><li>Firewall and audit policy commands for Windows and Linux</li></ul></li><li><span class="n">9</span> <span class="t">Application Security and Open Banking</span></li><li><span class="n">10</span> <span class="t">Data Protection and Privacy Engineering</span></li><li><span class="n">11</span> <span class="t">Security Architecture in Practice</span></li><li><span class="n">12</span> <span class="t">Zero Trust Architecture</span></li><li><span class="n">13</span> <span class="t">Post Quantum Migration</span></li><li><span class="n">14</span> <span class="t">Critical Infrastructure and Operational Technology</span></li><li><span class="n">15</span> <span class="t">Telecommunications and Digital Infrastructure</span></li><li><span class="n">16</span> <span class="t">Healthcare Security</span></li><li><span class="n">17</span> <span class="t">Financial Services Security</span></li><li><span class="n">18</span> <span class="t">Government, Smart Cities and Digital Services</span></li><li class="on"><span class="n">19</span> <span class="t">Security Operations, Threat Intelligence and Incident Response</span><ul class="own"><li>The Windows event numbers that detection rules start from</li><li>Triage, isolation and evidence commands for the first hour of an incident</li></ul></li><li class="on"><span class="n">20</span> <span class="t">Offensive Security and Assurance</span><ul class="own"><li>Both teams in one place, for exercises where defenders and testers work together</li></ul></li><li><span class="n">21</span> <span class="t">People, Culture and Workforce</span></li><li><span class="n">22</span> <span class="t">Emerging Technologies</span></li><li><span class="n">23</span> <span class="t">Cyber Resilience and National Strategy</span></li></ol>
-    </div>
-    </div>
-  </section>
+<body class="f-session">
+<a class="skip" href="#night">Skip to the steps</a>
+<header class="bar long"><div class="wrap"><a class="who" href="https://github.3li.info/"><span class="by">Tools by&nbsp;</span>Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/field-manual">Code</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a class="go" href="../">Open the manual</a></nav></div></header>
+<main>
+<div class="hero wrap"><h1 class="open" dir="ltr"><span>Field</span> <i aria-hidden="true"></i> <span>Manual</span></h1>
+<div class="under"><p class="ask">Ten past two at night. A server is calling an address nobody knows, and you are the only one awake. What do you type?</p><span class="z" aria-hidden="true"></span><dl class="facts"><dt>Holds</dt><dd>272 entries in 17 sections, for blue and red teams</dd><dt>Works</dt><dd>without a connection, from one file</dd><dt>Runs</dt><dd>nothing, it shows a line and copies it</dd></dl></div>
+<figure class="film"><video src="flow.mp4" poster="flow.jpg" data-phone="flow-phone" width="1600" height="1056" loop muted playsinline preload="metadata" aria-label="Ten seconds of Field Manual: a search for connections finds the Linux command that lists them, then a search for isolation finds its lines and copies them"></video><button type="button" hidden></button><figcaption>Two searches. First who the machine talks to, then the lines that cut it off and leave your own session open.</figcaption></figure></div>
+<section class="s wrap" id="night"><div class="lead"><h2>One night in twelve steps</h2><p>The server is invented, but it ran on my own machine, and these are the answers it gave. Every command is a line of the manual.</p></div>
+<ol class="night"><li class="part"><h3>Look, and change nothing</h3><div class="z"><span aria-hidden="true"><i class="you"></i></span></div></li><li class="step"><div class="q"><h4>Who is it talking to?</h4><p>A program connected to an address you do not know. Here it is kworker.</p></div><div class="z"><b>1</b><span aria-hidden="true"><i class="you"></i></span></div><div class="a" lang="en"><pre class="c">ss <span class="n">-natp</span></pre><pre class="o">ESTAB  10.0.4.15:38996 <mark>198.51.100.7:4444</mark> users:((&quot;kworker&quot;,pid=26,fd=3))</pre></div></li><li class="step"><div class="q"><h4>Who runs that program?</h4><p>The kernel has threads of this name, but they stand in brackets and take no address. This one is a file, and root runs it.</p></div><div class="z"><b>2</b><span aria-hidden="true"><i class="you"></i></span></div><div class="a" lang="en"><pre class="c">ps auxf</pre><pre class="o">root  26  ...  <mark>./kworker 198.51.100.7</mark></pre></div></li><li class="step"><div class="q"><h4>What brings it back?</h4><p>A file with a fresh date that you did not put there. This one fetches the program again every ten minutes.</p></div><div class="z"><b>3</b><span aria-hidden="true"><i class="you"></i></span></div><div class="a" lang="en"><pre class="c">ls <span class="n">-la</span> /etc/cron.d/ /etc/cron.daily/</pre><pre class="o">-rw-r--r--  1 root root   55 <mark>Dec 22 04:12 apt-check</mark></pre></div></li><li class="step"><div class="q"><h4>What else has changed?</h4><p>The two files that hold the accounts are among them. Look in them for one you did not make.</p></div><div class="z"><b>4</b><span aria-hidden="true"><i class="you"></i></span></div><div class="a" lang="en"><pre class="c">find /etc /bin /sbin <span class="n">-mtime -7</span> <span class="n">-type f</span></pre><pre class="o">/etc/cron.d/apt-check
+/etc/shadow
+/etc/passwd</pre></div></li><li class="step"><div class="q"><h4>How did they get in?</h4><p>One address with hundreds of failed passwords, and it is the one from the first answer.</p></div><div class="z"><b>5</b><span aria-hidden="true"><i class="you"></i></span></div><div class="a" lang="en"><pre class="c">grep &#x27;Failed password&#x27; /var/log/auth.log | awk &#x27;{print $(NF-3)}&#x27; | sort | uniq <span class="n">-c</span> | sort <span class="n">-rn</span> | head <span class="n">-20</span></pre><pre class="o"><mark>412</mark> 198.51.100.7</pre></div></li><li class="part far"><h3>Cut it off, and stay in</h3><div class="z"><span aria-hidden="true"><i class="you"></i></span></div><p>The black line is your own session. Beside it run four others that were open, and each stops at the line that cut it.</p></li><li class="who far"><div class="q"><p class="through">Somebody passing through it to the machines behind</p><p class="visitor">A visitor of the shop</p></div><div class="z"><span aria-hidden="true"><i class="you"></i></span></div><div class="a"><p class="sends">What the program sends to 198.51.100.7</p><p class="orders">What comes back to it from there</p></div></li><li class="step far"><div class="q"><h4>You may come in</h4><p>Your own address goes in place of <code dir="ltr">&lt;IR_IP&gt;</code>. Nothing is cut yet.</p></div><div class="z"><b>6</b><span aria-hidden="true"><i class="you"></i><i class="visitor"></i><i class="through"></i><i class="sends"></i><i class="orders"></i></span></div><div class="a" lang="en"><pre class="c">iptables <span class="n">-I INPUT</span> 1 <span class="n">-s &lt;IR_IP&gt;</span> <span class="n">-p tcp</span> <span class="n">--dport 22</span> <span class="n">-j ACCEPT</span></pre></div></li><li class="step far"><div class="q"><h4>Nobody else may</h4><p>The visitor is cut off, and no order reaches the program.</p></div><div class="z"><b>7</b><span aria-hidden="true"><i class="you"></i><i class="visitor end"></i><i class="through"></i><i class="sends"></i><i class="orders end"></i></span></div><div class="a" lang="en"><pre class="c">iptables <span class="n">-I INPUT</span> 2 <span class="n">-j DROP</span></pre></div></li><li class="step far"><div class="q"><h4>Its answers may reach you</h4><p>Close the way out before this line, and no answer comes back to you.</p></div><div class="z"><b>8</b><span aria-hidden="true"><i class="you"></i><i class="through"></i><i class="sends"></i></span></div><div class="a" lang="en"><pre class="c">iptables <span class="n">-I OUTPUT</span> 1 <span class="n">-d &lt;IR_IP&gt;</span> <span class="n">-p tcp</span> <span class="n">--sport 22</span> <span class="n">-j ACCEPT</span></pre></div></li><li class="step far"><div class="q"><h4>Nothing else may leave</h4><p>Until here the program could still send out what it had found.</p></div><div class="z"><b>9</b><span aria-hidden="true"><i class="you"></i><i class="through"></i><i class="sends end"></i></span></div><div class="a" lang="en"><pre class="c">iptables <span class="n">-I OUTPUT</span> 2 <span class="n">-j DROP</span></pre></div></li><li class="step far"><div class="q"><h4>Nothing may pass through</h4><p>The way through it to the machines behind is closed.</p></div><div class="z"><b>10</b><span aria-hidden="true"><i class="you"></i><i class="through end"></i></span></div><div class="a" lang="en"><pre class="c">iptables <span class="n">-I FORWARD</span> 1 <span class="n">-j DROP</span></pre></div></li><li class="step far"><div class="q"><h4>The same in IPv6</h4><p>It has rules of its own, and they are easy to forget.</p></div><div class="z"><b>11</b><span aria-hidden="true"><i class="you"></i></span></div><div class="a" lang="en"><pre class="c">for c in INPUT OUTPUT FORWARD; do ip6tables <span class="n">-I $c</span> 1 <span class="n">-j DROP</span>; done</pre></div></li><li class="part far"><h3>Look again</h3><div class="z"><span aria-hidden="true"><i class="you"></i></span></div></li><li class="step far"><div class="q"><h4>Does it still try?</h4><p>The number beside DROP went from 3 to 6 when the cron file ran again, so yes.</p></div><div class="z"><b>12</b><span aria-hidden="true"><i class="you"></i></span></div><div class="a" lang="en"><pre class="c">iptables <span class="n">-L</span> <span class="n">-v</span> <span class="n">-n</span> <span class="n">--line-numbers</span></pre><pre class="o">2   <mark>6</mark>   302 <mark>DROP</mark>   0   --  *   *   0.0.0.0/0   0.0.0.0/0</pre></div></li><li class="still far"><p>You are still in</p><div class="z"></div></li></ol></section>
+<section class="s wrap"><div class="lead"><h2>The same lines in another order</h2><p>The manual once began with the closing. I tried it on a server like this one, turned the lines round, and left a test in the repository that runs them one by one.</p></div><ul class="x"><li class="step"><div class="q"><h4>Closing before you are let in</h4></div><div class="z"><span aria-hidden="true"><i class="you end"></i></span></div><div class="a"><pre class="c" lang="en">iptables <span class="n">-I INPUT</span> 1 <span class="n">-j DROP</span></pre><p>Your session ends here, and the next line never arrives.</p></div></li><li class="step"><div class="q"><h4>Closing the way out before line 8</h4></div><div class="z"><span aria-hidden="true"><i class="you end"></i></span></div><div class="a"><pre class="c" lang="en">iptables <span class="n">-I OUTPUT</span> 1 <span class="n">-j DROP</span></pre><p>What you type still arrives, but no answer comes back.</p></div></li></ul><p class="key">If you sit at its keyboard there is no session to lose, and four shorter lines close everything. They are in <a href="../#bl-respond" lang="en">Respond</a>.</p></section>
+<div class="s wrap"><div class="pages"><section><h2>Take it with you</h2><p>The whole manual is one file, <code dir="ltr">index.html</code>. Save it on your laptop, and it opens in a server room with no network. The terminal has the same commands in menus.</p><div class="cmd has" data-done="Copied"><pre tabindex="0">sudo apt install dialog
+git clone https://github.com/<wbr><wbr>SiteQ8/<wbr>field-manual.git
+cd field-manual
+bash field-manual.sh</pre><button type="button" hidden>Copy</button></div></section><section><h2>Before you rely on it</h2><ul class="limits"><li>Your version of a tool may want other options, so try a line on a quiet day.</li><li>The commands come from two books, BTFM and RTFM. Their authors keep their rights.</li><li>The red sections are for systems you own or have written permission to test.</li><li>The IPv6 line was not measured here, because my machine has none. The test in the repository tries it.</li></ul></section>
+<section class="team blue"><h3>Blue team</h3><ul lang="en" dir="ltr"><li><a href="../#bl-prep">Preparation<span>6</span></a></li><li><a href="../#bl-id">Identify<span>20</span></a></li><li><a href="../#bl-protect">Protect<span>18</span></a></li><li><a href="../#bl-detect">Detect<span>23</span></a></li><li><a href="../#bl-respond">Respond<span>22</span></a></li><li><a href="../#bl-recover">Recover<span>11</span></a></li><li><a href="../#bl-forensics">Forensics<span>13</span></a></li><li><a href="../#bl-events">Windows event IDs<span>11</span></a></li></ul></section><section class="team red"><h3>Red team</h3><ul lang="en" dir="ltr"><li><a href="../#re-osint">OSINT and recon<span>15</span></a></li><li><a href="../#re-windows">Windows<span>22</span></a></li><li><a href="../#re-linux">Linux<span>21</span></a></li><li><a href="../#re-ports">Ports and protocols<span>7</span></a></li><li><a href="../#re-exploit">Exploitation<span>23</span></a></li><li><a href="../#re-creds">Credentials<span>18</span></a></li><li><a href="../#re-tunnel">Tunneling and pivoting<span>13</span></a></li><li><a href="../#re-shells">Reverse shells<span>17</span></a></li><li><a href="../#re-scripting">Scripting<span>12</span></a></li></ul></section></div></div>
+<section class="s wrap"><h2>In my textbook</h2><p>The first hour of an incident, from the first questions to the isolation and the evidence, is in my textbook, <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>, as well. Commands change from one version to the next, as those of Volatility did, so any command the book mentions is looked up here before it goes to print.</p></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>Field Manual is independent work by Ali AlEnezi and does not represent the authors of BTFM and RTFM, the two books its commands come from. It is for learning, and for systems you own or have written permission to test. The page runs nothing: it shows a command and copies it.</p></div>
-    <ul>
-      <li><a href="../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/field-manual">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>Field Manual is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait. The server on this page is invented.</p></div><ul><li><a href="https://github.com/SiteQ8/field-manual">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>

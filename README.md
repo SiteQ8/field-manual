@@ -1,21 +1,18 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="Field Manual">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> Field Manual
 
-# Field Manual
+<!-- film -->
+![Ten seconds of Field Manual: a search for connections finds the Linux command that lists them, then a search for isolation finds its lines and copies them](about/flow.gif)
 
-A command reference for blue and red teams, in two forms: a page you open in the browser and a menu you run in the terminal. Both work without a connection, and neither runs a command for you.
+The command you need in the middle of the job, and it works offline.
 
-[![The first view of the page: the blue team sections on the left, the red team sections on the right](about/shot-en.webp)](https://siteq8.github.io/field-manual/)
+**[Open it](https://siteq8.github.io/field-manual/)** | [How it works](https://siteq8.github.io/field-manual/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
+
+It is for blue and red teams, and it comes in two forms: a page for the browser and a menu for the terminal. Neither of them runs a command for you.
 
 ## In the browser
 
-Open [siteq8.github.io/field-manual](https://siteq8.github.io/field-manual/), or clone the repository and open `index.html`. The page holds 272 entries in 17 sections. Type the name of a tool, a port or an event number in the search box (Ctrl K takes you there), choose one team or both, and copy the command you need.
+The whole manual is in `index.html`, 272 entries in 17 sections, so a copy of it on your laptop is all you need where there is no network. Type the name of a tool, a port or an event number in the search box (Ctrl K takes you there), choose one team or both, and copy the command you need.
 
 ## In the terminal
 
@@ -85,43 +82,31 @@ Names in angle brackets, such as `<IP>`, are for you to fill in. Options change 
 The commands come from two books, "Blue Team Field Manual (BTFM)" by Alan White and Ben Clark and "Red Team Field Manual v2 (RTFM)" by Ben Clark and Nick Downer. Their authors keep all rights in their works. See [NOTICE.md](NOTICE.md).
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Field Manual is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The first hour of an incident, from the first questions to the isolation and the evidence, is in my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), as well. Commands change from one version to the next, as those of Volatility did, so any command the book mentions is looked up here before it goes to print.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Commands change from one version to the next, as those of Volatility did in version 3, so any command the book mentions is looked up here before it goes to print. It adds:
-
-- Firewall and audit policy commands for Windows and Linux (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-- The Windows event numbers that detection rules start from (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- Triage, isolation and evidence commands for the first hour of an incident (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- Both teams in one place, for exercises where defenders and testers work together (chapter 20, Offensive Security and Assurance)
-
-The [About page](https://siteq8.github.io/field-manual/about/) shows where each of these lands in the book.
+Field Manual is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+دليل أوامر ترجع إليه وقت العمل، ويعمل بلا إنترنت.
 
-&rlm;Field Manual مرجع أوامر للفريقين الأزرق والأحمر، تبحث فيه باسم الأداة أو بجزء من الأمر وتنسخ ما تحتاج إليه، ويعمل من غير اتصال بالإنترنت.
+**[افتحها](https://siteq8.github.io/field-manual/)** | [شرحها](https://siteq8.github.io/field-manual/about/ar/)
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+الأسئلة الأولى والعزل وجمع الدليل في الساعة الأولى من الحادثة جزء من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، وكل أمر يذكره الكتاب يراجع هنا قبل الطباعة، لأن صيغ الأوامر تتغير من إصدار إلى آخر كما حدث في Volatility.
 
-تتغير صيغ الأوامر بين إصدار وآخر، كما تغيرت أوامر Volatility في إصدارها الثالث، فكل أمر يذكره الكتاب يراجع على هذا المرجع قبل الطباعة.
-
-- أوامر جدار الحماية وسياسة التدقيق في ويندوز ولينكس (الفصل 8، أمن الأنظمة ونقاط النهاية)
-- أرقام أحداث ويندوز التي تبدأ منها قواعد الكشف (الفصل 14، مراقبة الأمن والعمليات الأمنية)
-- أوامر الفحص الأولي والعزل وجمع الأدلة في الساعة الأولى من الحادثة (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-- أوامر الفريقين معا لمن يجهز تمرينا بين مهاجم ومدافع (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-
-في [صفحة عن الأداة](https://siteq8.github.io/field-manual/about/ar/) موضع كل إضافة من فصول الكتاب.
+&rlm;Field Manual من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
@@ -130,4 +115,4 @@ The [About page](https://siteq8.github.io/field-manual/about/) shows where each 
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The fonts of the page are Alexandria and IBM Plex Mono, both under the SIL Open Font License.
+MIT, see [LICENSE](LICENSE). The fonts are IBM Plex Sans Condensed, IBM Plex Sans Arabic and IBM Plex Mono, all under the SIL Open Font License.
