@@ -275,9 +275,9 @@ _red_nointeract() { show_page "FTP and email from a non-interactive shell" \
 
   SENDING EMAIL FROM OPEN RELAY (Telnet)
     telnet <RELAY_IP> 25
-    EHLO attacker.com
-    MAIL FROM: <fake@sender.com>
-    RCPT TO: <target@company.com>
+    EHLO attacker.example
+    MAIL FROM: <fake@sender.example>
+    RCPT TO: <target@company.example>
     DATA
     Subject: Test
     Hello World
